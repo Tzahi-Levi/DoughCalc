@@ -1,0 +1,51 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (deal 1/3, seed dough-making-calculator-one-f7c5·5c698dc3·2026-12-03·r0)
+ * nav: top bar, wordmark and print · signature: planned backwards from dinner, the start time set on the ink band and each day a plastic band of steps · states: full (static design, no logic yet) · dose: white
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: R, the ink band and two day bands are three loud surfaces; the recipe and settings stay quiet below them */
+/* Hallmark · waive 72 · closed details tray, the measured text is its hidden fields · the dough settings fold away under Change until the baker opens them */
+@import url("./kit.css");
+
+.app { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-lg) var(--space-3xl); }
+
+.eat { display: grid; gap: var(--space-md); }
+.eat h1 { font-size: var(--text-3xl); }
+.eat-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+.clock { display: flex; align-items: center; gap: var(--space-sm); padding: 0 var(--space-md); border-radius: var(--radius-card); background: var(--light); border: var(--rule-hair) solid var(--color-muted); }
+.clock:hover { border-color: var(--color-ink-2); }
+.clock:focus-within { outline: 2px solid var(--color-focus); outline-offset: -1px; }
+.clock label { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); white-space: nowrap; }
+.clock input { flex: 1; min-width: 0; height: 72px; border: 0; background: transparent; font-family: var(--font-outlier); font-weight: 500; font-size: var(--text-3xl); color: var(--color-ink); font-variant-numeric: tabular-nums; text-align: right; outline: none; }
+
+.band--ink { display: grid; gap: var(--space-xs); padding: var(--space-xl) var(--space-lg); border-radius: var(--radius-card); background: var(--color-ink); color: var(--color-paper); }
+.band--ink p:first-child { font-family: var(--font-display); font-weight: 700; font-size: var(--text-3xl); letter-spacing: -0.03em; line-height: 1.05; }
+.band--ink p:last-child { color: var(--color-accent-soft); }
+
+.days { display: grid; gap: var(--space-md); }
+.days > h2 { font-size: var(--text-2xl); }
+.dayband { display: grid; gap: var(--space-2xs); padding: var(--space-lg); }
+.dayband h3 { font-size: var(--text-lg); margin-bottom: var(--space-xs); }
+.dayband ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.dayband li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-sm); padding-block: var(--space-sm); border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 12%, transparent); }
+.dayband time { font-family: var(--font-outlier); font-weight: 500; font-variant-numeric: tabular-nums; }
+.dayband strong { font-weight: 500; }
+.dayband small { display: block; font-size: var(--text-sm); color: var(--color-ink-2); }
+.before { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-ink-2); white-space: nowrap; }
+
+.bottom { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+details.tray { display: block; }
+details.tray[open] > :not(summary) { margin-top: var(--space-lg); }
+details.tray > summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; list-style: none; cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); }
+details.tray > summary::-webkit-details-marker { display: none; }
+details.tray > summary span { font-family: var(--font-body); font-weight: 500; font-size: var(--text-sm); color: var(--color-accent-deep); text-decoration: underline; text-underline-offset: 0.2em; }
+details.tray > summary:hover span { color: var(--color-ink); }
+details.tray > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-input); }
+
+@media (min-width: 40rem) {
+  .eat-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+@media (min-width: 60rem) {
+  .app { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .eat, .band--ink { grid-column: 1; }
+  .days { grid-column: 2; grid-row: 1 / span 3; }
+  .bottom { grid-column: 1; }
+}

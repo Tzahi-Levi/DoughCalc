@@ -1,0 +1,35 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (by request, deal 1/3, seed dough-making-calculator-one-f7c5·5c698dc3·2026-12-03·r0)
+ * nav: top bar with a sticky progress strip under it naming the next step · signature: the label rail with a tick in every card, counted by a strip that never scrolls away · states: full, five of ten ticked (static design, no logic yet) · dose: white
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a sticky strip is common; it names the next step and its time, which is what a baker checks */
+/* Hallmark · waive 72 · closed details tray, the measured text is its hidden dough fields · the settings fold under Your dough so the rail and its ticks lead */
+@import url("./kit.css");
+
+.bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); }
+.nowbar { position: sticky; top: 56px; z-index: var(--z-sticky); padding-block: var(--space-sm); background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nowbar .container { display: grid; gap: var(--space-xs); }
+.nowbar-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); font-size: var(--text-sm); }
+.nowbar-row b { font-weight: 500; color: var(--color-accent-deep); }
+.nowbar-row .mono { font-size: var(--text-sm); }
+.nowbar .meter { height: 6px; }
+
+.side { display: grid; gap: var(--space-lg); align-content: start; }
+.weigh { margin: var(--space-xs) 0 0; display: grid; }
+.weigh div { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-block: var(--space-xs); border-bottom: var(--rule-hair) dashed var(--color-rule); }
+.weigh dt { display: flex; align-items: center; gap: var(--space-sm); color: var(--color-ink-2); min-width: 0; }
+.weigh dd { margin: 0; font-weight: 500; white-space: nowrap; }
+
+.rail h2 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); position: relative; }
+.rail ol::before { content: ""; position: absolute; top: var(--space-md); bottom: var(--space-md); left: 3.4rem; width: 2px; background: var(--color-rule); }
+.step { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.step .when { padding-top: var(--space-sm); }
+.step .card { grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: var(--space-md); }
+.step .card .tick { margin-top: var(--space-3xs); }
+
+@media (min-width: 60rem) {
+  .nowbar { top: 56px; }
+  .app { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; column-gap: var(--space-2xl); }
+  .intro { grid-column: 1 / -1; }
+  .side { position: sticky; top: 140px; }
+}

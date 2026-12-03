@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dough calculator, Sticker</title>
+<meta name="description" content="Work out flour, water, salt and yeast in grams for any number of dough balls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="./" aria-label="Dough calculator, home">Dough calc</a>
+    <button class="pill" type="button">Grams or ounces</button>
+  </div>
+</header>
+
+<main class="container app">
+  <form class="controls" aria-labelledby="form-title">
+    <h1 id="form-title">Pizza night</h1>
+
+    <div class="lime">
+      <div class="stepper">
+        <label for="balls">Dough balls</label>
+        <div class="stepper-ctl">
+          <button class="round" type="button" aria-label="One fewer ball">−</button>
+          <input id="balls" name="balls" type="number" inputmode="numeric" autocomplete="off" value="6">
+          <button class="round" type="button" aria-label="One more ball">+</button>
+        </div>
+      </div>
+      <div class="stepper">
+        <label for="weight">Grams per ball</label>
+        <div class="stepper-ctl">
+          <button class="round" type="button" aria-label="Ten grams less">−</button>
+          <input id="weight" name="weight" type="number" inputmode="numeric" autocomplete="off" value="250">
+          <button class="round" type="button" aria-label="Ten grams more">+</button>
+        </div>
+      </div>
+    </div>
+
+    <fieldset class="chips">
+      <legend>Style</legend>
+      <label class="chip"><input type="radio" name="style" value="neapolitan" checked><span>Neapolitan</span></label>
+      <label class="chip"><input type="radio" name="style" value="new-york"><span>New York</span></label>
+      <label class="chip"><input type="radio" name="style" value="detroit"><span>Detroit</span></label>
+      <label class="chip"><input type="radio" name="style" value="focaccia"><span>Focaccia</span></label>
+    </fieldset>
+
+    <div class="fields">
+      <div class="field">
+        <label for="hydration">Hydration</label>
+        <div class="input"><input id="hydration" name="hydration" type="number" inputmode="decimal" autocomplete="off" value="65"><span>%</span></div>
+      </div>
+      <div class="field">
+        <label for="salt">Salt</label>
+        <div class="input"><input id="salt" name="salt" type="number" inputmode="decimal" autocomplete="off" value="2.8" step="0.1"><span>%</span></div>
+      </div>
+      <div class="field">
+        <label for="yeast">Yeast type</label>
+        <div class="input"><select id="yeast" name="yeast"><option>Instant dry</option><option>Active dry</option><option>Fresh</option><option>Sourdough starter</option></select></div>
+      </div>
+      <div class="field">
+        <label for="yeast-pct">Yeast</label>
+        <div class="input"><input id="yeast-pct" name="yeast-pct" type="number" inputmode="decimal" autocomplete="off" value="0.2" step="0.05"><span>%</span></div>
+      </div>
+    </div>
+  </form>
+
+  <section class="board" aria-label="Your recipe">
+    <div class="tile lead">
+      <span class="tag">1,500&nbsp;g in all</span>
+      <span class="big">6</span>
+      <div>
+        <h2>Balls of 250&nbsp;g</h2>
+        <p>Neapolitan, 65&nbsp;% water</p>
+      </div>
+    </div>
+    <div class="tile t-flour"><span class="big grams">893&nbsp;g</span><p>Flour, tipo 00</p></div>
+    <div class="tile t-water"><span class="big grams">580&nbsp;g</span><p>Cool water</p></div>
+    <div class="tile t-salt"><span class="big grams">25&nbsp;g</span><p>Fine salt</p></div>
+    <div class="tile t-yeast"><span class="big grams">1.8&nbsp;g</span><p>Instant dry yeast</p></div>
+    <div class="board-foot">
+      <p>Mix the day before, then 24 hours in the fridge.</p>
+      <div class="actions">
+        <button class="btn" type="button">Start over</button>
+        <button class="btn btn--primary" type="button">Copy recipe</button>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

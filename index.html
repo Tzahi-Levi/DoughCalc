@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dough calculator</title>
+<meta name="description" content="Grams and a timed plan for pizza and bread dough, worked back from when you want to bake.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app/app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="./" aria-label="Dough calculator, home">Dough calculator</a>
+    <div class="bar-actions">
+      <button class="btn" type="button" id="units-btn">°F and oz</button>
+      <button class="btn" type="button" id="print-btn">Print</button>
+    </div>
+  </div>
+</header>
+
+<main class="container app">
+  <div class="intro">
+    <h1 id="title">Dough calculator</h1>
+    <div class="progress">
+      <div class="progress-row"><span id="progress-text">Nothing torn off yet</span><span class="mono" id="start-text"></span></div>
+      <div class="cells" id="cells" role="progressbar" aria-label="Steps done" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
+    </div>
+    <ul class="notices" id="warnings" aria-live="polite"></ul>
+  </div>
+
+  <details class="tray" id="tray">
+    <summary><b>Your dough</b><span id="summary">6&nbsp;×&nbsp;250&nbsp;g, 65&nbsp;%</span></summary>
+    <section class="recipes" aria-labelledby="b-recipes">
+      <div class="recipes-head"><h2 id="b-recipes">Saved recipes</h2><span class="mono" id="recipe-status"></span></div>
+      <div class="save-row">
+        <div class="input"><input id="recipe-name" type="text" aria-label="Recipe name" placeholder="Name this dough" autocomplete="off" maxlength="60" enterkeyhint="done"></div>
+        <button class="btn" type="button" id="save-recipe">Save</button>
+      </div>
+      <p class="help" id="recipe-help" aria-live="polite"></p>
+      <ul class="recipe-list" id="recipe-list"></ul>
+      <div class="file-row">
+        <button class="link" type="button" id="export-recipes">Export recipes</button>
+        <button class="link" type="button" id="import-recipes">Import recipes</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+
+    <form id="form" class="settings" autocomplete="off">
+      <fieldset class="keys">
+        <legend class="visually-hidden">Style</legend>
+        <label class="key"><input type="radio" name="preset" value="neapolitan"><span>Neapolitan</span></label>
+        <label class="key"><input type="radio" name="preset" value="newyork"><span>New York</span></label>
+        <label class="key"><input type="radio" name="preset" value="pan"><span>Pan / Detroit</span></label>
+        <label class="key"><input type="radio" name="preset" value="focaccia"><span>Focaccia</span></label>
+        <label class="key"><input type="radio" name="preset" value="sourdough"><span>Sourdough bread</span></label>
+        <label class="key"><input type="radio" name="preset" value="baguette"><span>Baguette</span></label>
+        <label class="key"><input type="radio" name="preset" value="challah"><span>Challah</span></label>
+      </fieldset>
+
+      <section class="block" aria-labelledby="b-size">
+        <h2 id="b-size">How much</h2>
+        <div class="fields">
+          <div class="field"><label for="pieces" id="pieces-label">Dough balls</label><div class="input"><input id="pieces" name="pieces" type="number" inputmode="numeric" min="1" step="1"></div></div>
+          <div class="field"><label for="weight">Each</label><div class="input"><input id="weight" name="weight" type="number" inputmode="decimal" min="10" step="any"><span class="unit" data-unit="mass">g</span></div></div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="b-time">
+        <h2 id="b-time">When and how warm</h2>
+        <div class="fields">
+          <div class="field field--wide"><label for="bakeAt">Bake at</label><div class="input"><input id="bakeAt" name="bakeAt" type="datetime-local"></div></div>
+          <div class="field"><label for="fridgeH">Fridge</label><div class="input"><input id="fridgeH" name="fridgeH" type="number" inputmode="decimal" min="0" step="1"><span class="unit">h</span></div><small class="help">0 for a same-day dough</small></div>
+          <div class="field"><label for="roomC">Room</label><div class="input"><input id="roomC" name="roomC" type="number" inputmode="decimal" step="0.5"><span class="unit" data-unit="temp">°C</span></div></div>
+          <div class="field"><label for="fridgeC">Fridge temperature</label><div class="input"><input id="fridgeC" name="fridgeC" type="number" inputmode="decimal" step="0.5"><span class="unit" data-unit="temp">°C</span></div></div>
+        </div>
+        <fieldset class="seg-field">
+          <legend>When the temperature changes</legend>
+          <div class="keys">
+            <label class="key"><input type="radio" name="lock" value="yeast"><span>Keep my yeast, move the times</span></label>
+            <label class="key"><input type="radio" name="lock" value="times"><span>Keep the times, work out the yeast</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="seg-field">
+          <legend>Quiet hours</legend>
+          <div class="keys">
+            <label class="key"><input type="checkbox" name="quietOn"><span>Keep steps out of the night</span></label>
+          </div>
+          <div class="fields" id="quiet-times">
+            <div class="field"><label for="quietFrom">From</label><div class="input"><input id="quietFrom" name="quietFrom" type="time"></div></div>
+            <div class="field"><label for="quietTo">Until</label><div class="input"><input id="quietTo" name="quietTo" type="time"></div></div>
+          </div>
+          <small class="help">Fridge, preferment and starter times stretch to fit</small>
+        </fieldset>
+      </section>
+
+      <section class="block" aria-labelledby="b-pct">
+        <h2 id="b-pct">Baker’s percentages</h2>
+        <div class="fields">
+          <div class="field"><label for="hydration">Hydration</label><div class="input"><input id="hydration" name="hydration" type="number" inputmode="decimal" step="0.5"><span class="unit">%</span></div></div>
+          <div class="field"><label for="salt">Salt</label><div class="input"><input id="salt" name="salt" type="number" inputmode="decimal" step="0.1"><span class="unit">%</span></div></div>
+          <div class="field"><label for="oil">Olive oil</label><div class="input"><input id="oil" name="oil" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">%</span></div></div>
+          <div class="field"><label for="sugar" id="sugar-label">Sugar</label><div class="input"><input id="sugar" name="sugar" type="number" inputmode="decimal" step="0.5" min="0"><span class="unit">%</span></div></div>
+          <div class="field"><label for="sweetener">Sweetener</label><div class="input"><select id="sweetener" name="sweetener"><option value="sugar">Sugar</option><option value="honey">Honey</option></select></div></div>
+          <div class="field"><label for="eggs">Eggs</label><div class="input"><input id="eggs" name="eggs" type="number" inputmode="decimal" step="1" min="0"><span class="unit">%</span></div><small class="help">Their water counts as hydration</small></div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="b-yeast">
+        <h2 id="b-yeast">Yeast and preferment</h2>
+        <div class="fields">
+          <div class="field"><label for="yeastType">Yeast</label><div class="input"><select id="yeastType" name="yeastType"><option value="instant">Instant dry</option><option value="active">Active dry</option><option value="fresh">Fresh</option><option value="starter">Sourdough starter</option></select></div></div>
+          <div class="field" data-show="commercial"><label for="yeastPct">Instant yeast</label><div class="input"><input id="yeastPct" name="yeastPct" type="number" inputmode="decimal" step="0.01" min="0.01"><span class="unit">%</span></div><small class="help" id="yeast-help">As instant dry; other types convert</small></div>
+          <div class="field" data-show="starter"><label for="starterPct">Starter</label><div class="input"><input id="starterPct" name="starterPct" type="number" inputmode="decimal" step="1" min="1"><span class="unit">%</span></div><small class="help" id="starter-help"></small></div>
+          <div class="field" data-show="starter"><label for="starterHyd">Starter hydration</label><div class="input"><input id="starterHyd" name="starterHyd" type="number" inputmode="decimal" step="5" min="50"><span class="unit">%</span></div></div>
+          <div class="field" data-show="commercial"><label for="preferment">Preferment</label><div class="input"><select id="preferment" name="preferment"><option value="none">None, direct dough</option><option value="poolish">Poolish</option><option value="biga">Biga</option></select></div></div>
+          <div class="field" data-show="pf"><label for="pfShare">Share of the flour</label><div class="input"><input id="pfShare" name="pfShare" type="number" inputmode="decimal" step="5" min="5" max="100"><span class="unit">%</span></div></div>
+          <div class="field" data-show="pf"><label for="pfHyd">Its hydration</label><div class="input"><input id="pfHyd" name="pfHyd" type="number" inputmode="decimal" step="5" min="40"><span class="unit">%</span></div></div>
+          <div class="field" data-show="pf"><label for="pfHours">Ferments for</label><div class="input"><input id="pfHours" name="pfHours" type="number" inputmode="decimal" step="1" min="2"><span class="unit">h</span></div></div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="b-flour">
+        <h2 id="b-flour">Flour and oven</h2>
+        <div class="fields">
+          <div class="field"><label for="flour1">Main flour</label><div class="input"><input id="flour1" name="flour1" type="text"></div></div>
+          <div class="field"><label for="flour2">Second flour</label><div class="input"><input id="flour2" name="flour2" type="text"></div></div>
+          <div class="field"><label for="flour2Pct">Second flour share</label><div class="input"><input id="flour2Pct" name="flour2Pct" type="number" inputmode="decimal" step="5" min="0" max="100"><span class="unit">%</span></div></div>
+          <div class="field"><label for="ovenC">Oven</label><div class="input"><input id="ovenC" name="ovenC" type="number" inputmode="numeric" step="5"><span class="unit" data-unit="temp">°C</span></div></div>
+          <div class="field"><label for="bakeMin">Bake for</label><div class="input"><input id="bakeMin" name="bakeMin" type="number" inputmode="decimal" step="1" min="1"><span class="unit">min</span></div></div>
+        </div>
+      </section>
+    </form>
+  </details>
+
+  <section class="rail" aria-labelledby="rail-title">
+    <div class="rail-head"><h2 id="rail-title">The labels</h2><button class="link" type="button" id="reset-btn" hidden>Put every label back</button></div>
+    <ol id="rail">
+      <li><noscript><p class="label">This calculator needs JavaScript to work out the grams and the times.</p></noscript></li>
+    </ol>
+  </section>
+</main>
+
+<script src="./app/calc.js"></script>
+<script src="./app/app.js"></script>
+</body>
+</html>

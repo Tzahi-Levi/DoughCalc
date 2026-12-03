@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dose, five layouts</title>
+<meta name="description" content="Five phone-first layouts of the dough calculator in the Dose style, each with a timeline.">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: none, a neutral index for comparing five layouts · states: full · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H5 E5 S3 R5 V3 · weakest: S, a chooser is plain on purpose; the screenshots carry it */
+:root {
+  --color-paper: oklch(97% 0.005 80); --color-paper-2: oklch(93% 0.008 80); --color-ink: oklch(20% 0.01 80); --color-muted: oklch(46% 0.01 80); --color-rule: oklch(86% 0.008 80);
+  --color-focus: oklch(45% 0.14 160);
+  --font-body: ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-sm: 0.875rem; --text-md: 1rem; --text-xl: 1.44rem; --text-3xl: 2.074rem;
+  --dur-short: 220ms; --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.5; }
+.container { width: 100%; max-width: 1440px; margin-inline: auto; padding: var(--space-2xl) var(--space-xl); }
+h1 { text-wrap: balance; margin: 0 0 var(--space-xs); font-size: var(--text-3xl); letter-spacing: -0.02em; line-height: 1.1; }
+header p { margin: 0 0 var(--space-xl); color: var(--color-muted); max-width: 64ch; }
+header a { color: inherit; }
+header a:hover { color: var(--color-muted); }
+header a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xl); }
+.row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 7fr); gap: var(--space-lg); align-items: start; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.row h2 { margin: 0 0 var(--space-xs); font-size: var(--text-xl); }
+.row p { margin: 0 0 var(--space-md); color: var(--color-muted); }
+.open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-ink); border-radius: 10px; color: var(--color-ink); text-decoration: none; font-weight: 500; transition: background-color var(--dur-short) var(--ease-out); }
+.open:hover { background: var(--color-paper-2); }
+.open:active { transform: translateY(1px); }
+.open:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.phone { height: 520px; overflow: clip; border: 1px solid var(--color-rule); border-radius: 18px; }
+.phone img, .desk img { display: block; width: 100%; height: auto; }
+.desk { border: 1px solid var(--color-rule); }
+@media (max-width: 60rem) {
+  .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .row > div:first-child { grid-column: 1 / -1; }
+  .container { padding: var(--space-xl) var(--space-md); }
+}
+@media (max-width: 40rem) { .row { grid-template-columns: minmax(0, 1fr); } .desk { display: none; } }
+</style>
+</head>
+<body>
+<main class="container">
+  <header>
+    <h1>Dose, five layouts with a timeline</h1>
+    <p>Each one is built for a phone first and widens on a computer. They all use the same example: six Neapolitan balls, mixed on Friday at 14:00 and baked on Saturday at 19:00. Back to the <a href="../index.html">first five designs</a>, or on to the <a href="../rail/index.html">label rail checklists</a>.</p>
+  </header>
+  <ul class="list">
+    <li class="row">
+      <div><h2>1. Label rail</h2><p>Settings, then the recipe label, then the timeline as label cards down a rail. The next step is stamped.</p><a class="open" href="./1-labels.html">Open</a></div>
+      <div class="phone"><img src="./previews/1-labels-phone.png" width="375" height="1868" alt="Label rail on a phone"></div>
+      <div class="desk"><img src="./previews/1-labels-desktop.png" width="1440" height="900" alt="Label rail on a computer, in three columns"></div>
+    </li>
+    <li class="row">
+      <div><h2>2. Pill organiser</h2><p>The timeline is a row of plastic compartments you swipe along, mint for Friday and yellow for Saturday. On a phone a bar at the bottom keeps the start time and Print in reach.</p><a class="open" href="./2-organiser.html">Open</a></div>
+      <div class="phone"><img src="./previews/2-organiser-phone.png" width="375" height="1638" alt="Pill organiser on a phone"></div>
+      <div class="desk"><img src="./previews/2-organiser-desktop.png" width="1440" height="900" alt="Pill organiser on a computer"></div>
+    </li>
+    <li class="row">
+      <div><h2>3. Tabs and day bars</h2><p>On a phone, three tabs: dough, recipe and timeline. The timeline draws Friday and Saturday as two bars, with the hours to scale. On a computer, the tabs become three columns.</p><a class="open" href="./3-tabs.html">Open</a></div>
+      <div class="phone"><img src="./previews/3-tabs-phone.png" width="375" height="800" alt="Tabs layout on a phone, showing the recipe tab"></div>
+      <div class="desk"><img src="./previews/3-tabs-desktop.png" width="1440" height="900" alt="Tabs layout on a computer, in three columns"></div>
+    </li>
+    <li class="row">
+      <div><h2>4. Plan backwards</h2><p>It starts by asking when you want to eat, then says when to start. Each day is a band of steps with the hours left before dinner.</p><a class="open" href="./4-backwards.html">Open</a></div>
+      <div class="phone"><img src="./previews/4-backwards-phone.png" width="375" height="1851" alt="Plan-backwards layout on a phone"></div>
+      <div class="desk"><img src="./previews/4-backwards-desktop.png" width="1440" height="900" alt="Plan-backwards layout on a computer"></div>
+    </li>
+    <li class="row">
+      <div><h2>5. Checklist</h2><p>One list from the scale to the oven, ticked off as you go, with a progress bar. The settings fold away at the top.</p><a class="open" href="./5-checklist.html">Open</a></div>
+      <div class="phone"><img src="./previews/5-checklist-phone.png" width="375" height="1318" alt="Checklist on a phone"></div>
+      <div class="desk"><img src="./previews/5-checklist-desktop.png" width="1440" height="900" alt="Checklist on a computer"></div>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

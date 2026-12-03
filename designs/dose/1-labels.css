@@ -1,0 +1,35 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (deal 1/3, seed dough-making-calculator-one-f7c5·5c698dc3·2026-12-03·r0)
+ * nav: top bar, wordmark and print · signature: the timeline as a strip of pharmacy labels down a rail, the next step stamped · states: full (static design, no logic yet) · dose: white
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, three columns on desktop; on a phone the order is settings, recipe, then the day, one column */
+@import url("./kit.css");
+
+.app { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-lg) var(--space-3xl); }
+.intro { display: grid; gap: var(--space-xs); }
+.intro h1 { font-size: var(--text-3xl); }
+.intro p { color: var(--color-muted); }
+
+details.tray > summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); min-height: 44px; list-style: none; cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); }
+details.tray > summary::-webkit-details-marker { display: none; }
+details.tray > summary .mono { font-family: var(--font-outlier); font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
+details.tray > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-input); }
+details.tray > summary:hover .mono { color: var(--color-ink); }
+details.tray[open] > summary { padding-bottom: var(--space-xs); }
+details.tray > :not(summary) + :not(summary) { margin-top: var(--space-lg); }
+
+.rail h2 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); position: relative; }
+.rail ol::before { content: ""; position: absolute; top: var(--space-md); bottom: var(--space-md); left: 3.4rem; width: 2px; background: var(--color-rule); }
+.step { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.when { display: grid; padding-top: var(--space-sm); font-family: var(--font-outlier); font-size: var(--text-sm); line-height: 1.3; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.when b { font-weight: 500; color: var(--color-ink); font-size: var(--text-md); }
+.card { position: relative; display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-input); background: var(--glint); box-shadow: var(--shadow-lift); }
+.card h3 { font-size: var(--text-md); letter-spacing: -0.01em; }
+.card p { font-size: var(--text-sm); color: var(--color-ink-2); }
+.card .stamp { position: absolute; top: var(--space-sm); right: var(--space-sm); }
+.step.next .card { box-shadow: var(--shadow-lift), 0 0 0 2px var(--color-accent); }
+
+@media (min-width: 60rem) {
+  .app { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); align-items: start; }
+  .intro { grid-column: 1 / -1; }
+}

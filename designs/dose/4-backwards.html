@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dough calculator, plan backwards</title>
+<meta name="description" content="Pick when you want to eat and get the start time, the steps and the grams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./4-backwards.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="./" aria-label="Dough calculator, home">Dough calculator</a>
+    <div class="bar-actions">
+      <button class="btn" type="button">Ounces</button>
+      <button class="btn btn--primary" type="button">Print</button>
+    </div>
+  </div>
+</header>
+
+<main class="container app">
+  <section class="eat" aria-labelledby="eat-title">
+    <h1 id="eat-title">When do you want to eat?</h1>
+    <div class="eat-row">
+      <fieldset class="keys">
+        <legend class="visually-hidden">Day</legend>
+        <label class="key"><input type="radio" name="day" value="fri"><span>Friday</span></label>
+        <label class="key"><input type="radio" name="day" value="sat" checked><span>Saturday</span></label>
+        <label class="key"><input type="radio" name="day" value="sun"><span>Sunday</span></label>
+      </fieldset>
+      <div class="clock"><label for="eat-at">Bake at</label><input id="eat-at" name="eat-at" type="time" autocomplete="off" value="19:00"></div>
+    </div>
+  </section>
+
+  <div class="band--ink">
+    <p>Start on Friday at 14:00.</p>
+    <p>29 hours ahead of dinner, with 24 in the fridge.</p>
+  </div>
+
+  <section class="days" aria-labelledby="days-title">
+    <h2 id="days-title">Your two days</h2>
+    <div class="dayband plastic t-friday">
+      <h3>Friday</h3>
+      <ol>
+        <li><time>14:00</time><span><strong>Mix and knead</strong><small>15 minutes, until smooth</small></span><span class="before">29&nbsp;h before</span></li>
+        <li><time>14:15</time><span><strong>Bulk rise</strong><small>Covered, on the bench</small></span><span class="before">28&nbsp;h 45</span></li>
+        <li><time>16:00</time><span><strong>Ball and chill</strong><small>Six balls into the fridge</small></span><span class="before">27&nbsp;h</span></li>
+      </ol>
+    </div>
+    <div class="dayband plastic t-saturday">
+      <h3>Saturday</h3>
+      <ol>
+        <li><time>16:00</time><span><strong>Out of the fridge</strong><small>3 hours on the bench</small></span><span class="before">3&nbsp;h before</span></li>
+        <li><time>18:00</time><span><strong>Heat the oven</strong><small>Stone in, as hot as it goes</small></span><span class="before">1&nbsp;h</span></li>
+        <li><time>19:00</time><span><strong>Bake</strong><small>One pizza at a time</small></span><span class="stamp">Dinner</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="bottom">
+    <article class="label" aria-labelledby="label-title">
+      <div class="label-head"><h2 id="label-title">Weigh out</h2><span>6&nbsp;×&nbsp;250&nbsp;g</span></div>
+      <dl>
+        <div><dt>Flour, tipo 00</dt><dd>893&nbsp;g</dd></div>
+        <div><dt>Water, cool</dt><dd>580&nbsp;g</dd></div>
+        <div><dt>Fine sea salt</dt><dd>25&nbsp;g</dd></div>
+        <div><dt>Instant dry yeast</dt><dd>1.8&nbsp;g</dd></div>
+        <div class="sum"><dt>Dough in all</dt><dd>1,500&nbsp;g</dd></div>
+      </dl>
+    </article>
+
+    <details class="tray">
+      <summary>Neapolitan, 65&nbsp;% <span>Change</span></summary>
+      <fieldset class="keys">
+        <legend class="visually-hidden">Style</legend>
+        <label class="key"><input type="radio" name="style" value="neapolitan" checked><span>Neapolitan</span></label>
+        <label class="key"><input type="radio" name="style" value="new-york"><span>New York</span></label>
+        <label class="key"><input type="radio" name="style" value="pan"><span>Pan pizza</span></label>
+      </fieldset>
+      <div class="fields">
+        <div class="field"><label for="balls">Dough balls</label><div class="input"><input id="balls" name="balls" type="number" inputmode="numeric" autocomplete="off" value="6"></div></div>
+        <div class="field"><label for="weight">Each ball</label><div class="input"><input id="weight" name="weight" type="number" inputmode="decimal" autocomplete="off" value="250"><span class="unit">g</span></div></div>
+        <div class="field"><label for="hydration">Hydration</label><div class="input"><input id="hydration" name="hydration" type="number" inputmode="decimal" autocomplete="off" value="65"><span class="unit">%</span></div></div>
+        <div class="field"><label for="salt">Salt</label><div class="input"><input id="salt" name="salt" type="number" inputmode="decimal" autocomplete="off" value="2.8" step="0.1"><span class="unit">%</span></div></div>
+        <div class="field"><label for="yeast">Yeast type</label><div class="input"><select id="yeast" name="yeast"><option>Instant dry</option><option>Active dry</option><option>Fresh</option><option>Sourdough starter</option></select></div></div>
+        <div class="field"><label for="cold">Fridge</label><div class="input"><input id="cold" name="cold" type="number" inputmode="numeric" autocomplete="off" value="24"><span class="unit">h</span></div></div>
+      </div>
+    </details>
+  </div>
+</main>
+</body>
+</html>

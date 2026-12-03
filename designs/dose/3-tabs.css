@@ -1,0 +1,53 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (deal 1/3, seed dough-making-calculator-one-f7c5·5c698dc3·2026-12-03·r0)
+ * nav: top bar, plus three tabs on the phone (dough, recipe, timeline) that become three columns on a wide screen · signature: Friday and Saturday as two plastic day bars, the dough's hours drawn to scale on each · states: full (static design, no logic yet) · dose: white
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, tabs without script; radio inputs and :has carry them, and every panel shows when :has is missing */
+/* Hallmark · dismissed F25 · the timeline and dough panels sit one tap away behind the phone tabs, not cut from the phone */
+@import url("./kit.css");
+
+.app { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-lg) var(--space-3xl); }
+.intro h1 { font-size: var(--text-3xl); }
+
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-2xs); border-radius: var(--radius-input); background: var(--color-paper-3); box-shadow: var(--shadow-sunk); }
+.tab { position: relative; }
+.tab input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.tab span { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: calc(var(--radius-input) - 2px); font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.tab input:hover + span { color: var(--color-ink); }
+.tab input:active + span { transform: translateY(1px); }
+.tab input:checked + span { background: var(--light); color: var(--color-ink); box-shadow: inset 0 1px 0 var(--glint), 0 0 0 1px var(--color-rule), 0 2px 0 var(--color-rule); }
+.tab input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.panel { display: grid; gap: var(--space-lg); align-content: start; }
+.panel > h2 { font-size: var(--text-2xl); }
+@supports selector(:has(*)) {
+  .app:has(#t-dough:checked) .panel:not(.p-dough),
+  .app:has(#t-recipe:checked) .panel:not(.p-recipe),
+  .app:has(#t-time:checked) .panel:not(.p-time) { display: none; }
+}
+
+.daybar { display: grid; gap: var(--space-sm); padding: var(--space-md); }
+.daybar-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); }
+.daybar-head h3 { font-size: var(--text-lg); }
+.daybar-head span { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-ink-2); }
+.track { position: relative; height: 36px; border-radius: var(--radius-input); background: var(--glint); box-shadow: inset 0 0 0 1px var(--color-rule); overflow: clip; }
+.seg { position: absolute; top: 0; bottom: 0; left: calc(var(--s) / 24 * 100%); width: calc((var(--e) - var(--s)) / 24 * 100%); }
+.seg--work { background: var(--color-accent); }
+.seg--rise { background: var(--color-accent-soft); }
+.seg--cold { background: var(--p-fri); }
+.seg--bench { background: var(--color-accent-soft); }
+.mark { position: absolute; top: -4px; bottom: -4px; left: calc(var(--s) / 24 * 100%); width: 2px; background: var(--color-ink); }
+.ticks { display: flex; justify-content: space-between; font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-muted); }
+.key-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.key-list li { display: grid; grid-template-columns: 3.5rem 1rem minmax(0, 1fr); align-items: center; gap: var(--space-sm); padding-block: var(--space-xs); border-bottom: var(--rule-hair) dashed var(--color-rule); font-size: var(--text-sm); }
+.key-list li:last-child { border-bottom: 0; }
+.key-list time { font-family: var(--font-outlier); font-weight: 500; font-variant-numeric: tabular-nums; }
+.swatch { width: 1rem; height: 1rem; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--color-rule); }
+.swatch.seg--work, .swatch.seg--rise, .swatch.seg--cold, .swatch.seg--bench { position: static; }
+.swatch--mark { width: 2px; justify-self: center; background: var(--color-ink); box-shadow: none; }
+
+@media (min-width: 60rem) {
+  .app { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); align-items: start; gap: var(--space-xl); }
+  .intro { grid-column: 1 / -1; }
+  .tabs { display: none; }
+  .app .panel { display: grid !important; }
+}

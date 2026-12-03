@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dough calculator, Kiln</title>
+<meta name="description" content="Work out flour, water, salt and yeast in grams for any number of dough balls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="./" aria-label="Dough calculator, home">Dough calculator</a>
+    <div class="bar-actions">
+      <div class="seg" role="radiogroup" aria-label="Units">
+        <label><input type="radio" name="units" value="g" checked><span>Grams</span></label>
+        <label><input type="radio" name="units" value="oz"><span>Ounces</span></label>
+      </div>
+      <button class="btn btn--primary" type="button">Copy recipe</button>
+    </div>
+  </div>
+</header>
+
+<main class="container app">
+  <form class="form" aria-labelledby="form-title">
+    <h2 id="form-title">Your dough</h2>
+
+    <section class="group" aria-labelledby="g-style">
+      <h3 id="g-style">Style</h3>
+      <fieldset class="styles">
+        <legend class="visually-hidden">Pizza or bread style</legend>
+        <div class="seg">
+          <label><input type="radio" name="style" value="neapolitan" checked><span>Neapolitan</span></label>
+          <label><input type="radio" name="style" value="new-york"><span>New York</span></label>
+          <label><input type="radio" name="style" value="roman"><span>Roman tray</span></label>
+          <label><input type="radio" name="style" value="focaccia"><span>Focaccia</span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="group" aria-labelledby="g-size">
+      <h3 id="g-size">How much</h3>
+      <div class="pair">
+        <div class="field">
+          <label for="balls">Dough balls</label>
+          <div class="input"><input id="balls" name="balls" type="number" inputmode="numeric" autocomplete="off" value="6" min="1"></div>
+        </div>
+        <div class="field">
+          <label for="weight">Weight per ball</label>
+          <div class="input"><input id="weight" name="weight" type="number" inputmode="decimal" autocomplete="off" value="250" min="50"><span class="unit">g</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="g-ratio">
+      <h3 id="g-ratio">Baker’s percentages</h3>
+      <div class="slider">
+        <div class="slider-head"><label for="hydration">Hydration</label><output for="hydration">65&nbsp;%</output></div>
+        <input id="hydration" name="hydration" type="range" min="50" max="90" value="65">
+        <div class="scale" aria-hidden="true"><span>50</span><span>70</span><span>90</span></div>
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="salt">Salt</label>
+          <div class="input"><input id="salt" name="salt" type="number" inputmode="decimal" autocomplete="off" value="2.8" step="0.1"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label for="yeast-pct">Yeast</label>
+          <div class="input"><input id="yeast-pct" name="yeast-pct" type="number" inputmode="decimal" autocomplete="off" value="0.2" step="0.05"><span class="unit">%</span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="yeast">Yeast type</label>
+        <div class="input">
+          <select id="yeast" name="yeast">
+            <option>Instant dry</option><option>Active dry</option><option>Fresh</option><option>Sourdough starter</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="g-heat">
+      <h3 id="g-heat">Proof and bake</h3>
+      <div class="pair">
+        <div class="field">
+          <label for="cold">Cold proof</label>
+          <div class="input"><input id="cold" name="cold" type="number" inputmode="numeric" autocomplete="off" value="24"><span class="unit">h at 4&nbsp;°C</span></div>
+        </div>
+        <div class="field">
+          <label for="room">Room temperature</label>
+          <div class="input"><input id="room" name="room" type="number" inputmode="numeric" autocomplete="off" value="22"><span class="unit">°C</span></div>
+        </div>
+      </div>
+      <div class="slider">
+        <div class="slider-head"><label for="oven">Oven</label><output for="oven">450&nbsp;°C</output></div>
+        <input class="heat" id="oven" name="oven" type="range" min="200" max="500" step="10" value="450">
+        <div class="scale" aria-hidden="true"><span>200</span><span>350</span><span>500</span></div>
+      </div>
+    </section>
+  </form>
+
+  <section class="recipe" aria-labelledby="recipe-title">
+    <div class="recipe-head">
+      <h1 id="recipe-title">Six Neapolitan balls, 250&nbsp;g each</h1>
+      <p>Weigh in this order. Salt goes in after the first half of the flour.</p>
+    </div>
+
+    <div class="total">
+      <span class="figure">1,500&nbsp;g</span>
+      <span>of dough in all</span>
+    </div>
+
+    <dl class="lines">
+      <div><dt>Flour, tipo 00</dt><dd class="figure">893&nbsp;g</dd><dd class="pct">100&nbsp;%</dd></div>
+      <div><dt>Water</dt><dd class="figure">580&nbsp;g</dd><dd class="pct">65&nbsp;%</dd></div>
+      <div><dt>Salt</dt><dd class="figure">25&nbsp;g</dd><dd class="pct">2.8&nbsp;%</dd></div>
+      <div><dt>Instant dry yeast</dt><dd class="figure">1.8&nbsp;g</dd><dd class="pct">0.2&nbsp;%</dd></div>
+    </dl>
+
+    <section class="schedule" aria-labelledby="sched-title">
+      <h2 id="sched-title">The schedule</h2>
+      <ol>
+        <li><span class="heatbar h2" aria-hidden="true"></span><span class="stage"><strong>Mix and knead</strong><small>Until smooth, about 10 minutes</small></span><span class="figure">22&nbsp;°C</span></li>
+        <li><span class="heatbar h2" aria-hidden="true"></span><span class="stage"><strong>Bulk rise, 2&nbsp;h</strong><small>Covered, on the bench</small></span><span class="figure">22&nbsp;°C</span></li>
+        <li><span class="heatbar h1" aria-hidden="true"></span><span class="stage"><strong>Balled, cold proof 24&nbsp;h</strong><small>Six balls in a lidded tray</small></span><span class="figure">4&nbsp;°C</span></li>
+        <li><span class="heatbar h2" aria-hidden="true"></span><span class="stage"><strong>Back to room, 3&nbsp;h</strong><small>Before you stretch</small></span><span class="figure">22&nbsp;°C</span></li>
+        <li><span class="heatbar h5" aria-hidden="true"></span><span class="stage"><strong>Bake, 90 seconds</strong><small>On the stone, turned once</small></span><span class="figure">450&nbsp;°C</span></li>
+      </ol>
+    </section>
+  </section>
+</main>
+</body>
+</html>

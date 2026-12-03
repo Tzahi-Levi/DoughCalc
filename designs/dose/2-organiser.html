@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dough calculator, pill organiser</title>
+<meta name="description" content="Grams and a timeline for six Neapolitan pizzas, baked on Saturday at 19:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./2-organiser.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="./" aria-label="Dough calculator, home">Dough calculator</a>
+    <div class="bar-actions">
+      <button class="btn" type="button">Ounces</button>
+      <button class="btn btn--primary" type="button">Print</button>
+    </div>
+  </div>
+</header>
+
+<main class="container app">
+  <div class="intro">
+    <h1>Six pizzas, Saturday at 19:00</h1>
+    <p>Six steps over two days. Swipe along the tray.</p>
+  </div>
+
+  <section class="organiser" aria-labelledby="org-title">
+    <h2 id="org-title" class="visually-hidden">Timeline</h2>
+    <ol class="strip">
+      <li class="cell plastic t-friday now"><span class="day">Friday</span><div><time>14:00</time></div><div><h3>Mix and knead</h3><p>15 minutes</p></div><span class="stamp">Next</span></li>
+      <li class="cell plastic t-friday"><span class="day">Friday</span><div><time>14:15</time></div><div><h3>Bulk rise</h3><p>1&nbsp;h 45&nbsp;min, covered</p></div></li>
+      <li class="cell plastic t-friday"><span class="day">Friday</span><div><time>16:00</time></div><div><h3>Ball and chill</h3><p>Into the fridge</p></div></li>
+      <li class="cell plastic t-saturday"><span class="day">Saturday</span><div><time>16:00</time></div><div><h3>Out of the fridge</h3><p>3 hours on the bench</p></div></li>
+      <li class="cell plastic t-saturday"><span class="day">Saturday</span><div><time>18:00</time></div><div><h3>Heat the oven</h3><p>Stone in, full heat</p></div></li>
+      <li class="cell plastic t-saturday"><span class="day">Saturday</span><div><time>19:00</time></div><div><h3>Bake</h3><p>One at a time</p></div></li>
+    </ol>
+  </section>
+
+  <form class="tray" aria-labelledby="form-title">
+    <h2 id="form-title">Your dough</h2>
+    <fieldset class="keys">
+      <legend class="visually-hidden">Style</legend>
+      <label class="key"><input type="radio" name="style" value="neapolitan" checked><span>Neapolitan</span></label>
+      <label class="key"><input type="radio" name="style" value="new-york"><span>New York</span></label>
+      <label class="key"><input type="radio" name="style" value="pan"><span>Pan pizza</span></label>
+      <label class="key"><input type="radio" name="style" value="focaccia"><span>Focaccia</span></label>
+    </fieldset>
+    <div class="fields">
+      <div class="field"><label for="balls">Dough balls</label><div class="input"><input id="balls" name="balls" type="number" inputmode="numeric" autocomplete="off" value="6"></div></div>
+      <div class="field"><label for="weight">Each ball</label><div class="input"><input id="weight" name="weight" type="number" inputmode="decimal" autocomplete="off" value="250"><span class="unit">g</span></div></div>
+      <div class="field"><label for="hydration">Hydration</label><div class="input"><input id="hydration" name="hydration" type="number" inputmode="decimal" autocomplete="off" value="65"><span class="unit">%</span></div></div>
+      <div class="field"><label for="salt">Salt</label><div class="input"><input id="salt" name="salt" type="number" inputmode="decimal" autocomplete="off" value="2.8" step="0.1"><span class="unit">%</span></div></div>
+      <div class="field"><label for="yeast">Yeast type</label><div class="input"><select id="yeast" name="yeast"><option>Instant dry</option><option>Active dry</option><option>Fresh</option><option>Sourdough starter</option></select></div></div>
+      <div class="field"><label for="yeast-pct">Yeast</label><div class="input"><input id="yeast-pct" name="yeast-pct" type="number" inputmode="decimal" autocomplete="off" value="0.2" step="0.05"><span class="unit">%</span></div></div>
+      <div class="field field--wide"><label for="bake">Bake on Saturday at</label><div class="input"><input id="bake" name="bake" type="time" autocomplete="off" value="19:00"></div></div>
+    </div>
+  </form>
+
+  <article class="label" aria-labelledby="label-title">
+    <div class="label-head"><h2 id="label-title">Weigh out</h2><span>1,500&nbsp;g in all</span></div>
+    <dl class="ing">
+      <div><dt>Flour, tipo 00</dt><dd>893&nbsp;g</dd></div>
+      <div><dt>Water, cool</dt><dd>580&nbsp;g</dd></div>
+      <div><dt>Fine sea salt</dt><dd>25&nbsp;g</dd></div>
+      <div><dt>Instant dry yeast</dt><dd>1.8&nbsp;g</dd></div>
+    </dl>
+    <div class="stub"><span>Six balls of 250&nbsp;g</span><span class="stamp">Ready to mix</span></div>
+  </article>
+</main>
+
+<div class="dock">
+  <div><span class="mono">6&nbsp;×&nbsp;250&nbsp;g</span><strong>Mix Friday 14:00</strong></div>
+  <button class="btn btn--primary" type="button">Print</button>
+</div>
+</body>
+</html>

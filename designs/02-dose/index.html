@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dough calculator, Dose</title>
+<meta name="description" content="Work out flour, water, salt and yeast in grams for any number of dough balls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="./" aria-label="Dough calculator, home">Dough calculator</a>
+    <div class="bar-actions">
+      <button class="btn" type="button">Switch to ounces</button>
+      <button class="btn btn--primary" type="button">Print label</button>
+    </div>
+  </div>
+</header>
+
+<main class="container app">
+  <form class="tray" aria-labelledby="form-title">
+    <h1 id="form-title">What are you making?</h1>
+    <p>Change anything. The label updates as you go.</p>
+
+    <fieldset class="keys">
+      <legend class="visually-hidden">Style</legend>
+      <label class="key"><input type="radio" name="style" value="neapolitan" checked><span>Neapolitan</span></label>
+      <label class="key"><input type="radio" name="style" value="new-york"><span>New York</span></label>
+      <label class="key"><input type="radio" name="style" value="pan"><span>Pan pizza</span></label>
+      <label class="key"><input type="radio" name="style" value="focaccia"><span>Focaccia</span></label>
+      <label class="key"><input type="radio" name="style" value="loaf"><span>Sourdough loaf</span></label>
+    </fieldset>
+
+    <section class="block" aria-labelledby="b-size">
+      <h2 id="b-size">How much</h2>
+      <div class="row">
+        <div class="field">
+          <label for="balls">Dough balls</label>
+          <div class="input"><input id="balls" name="balls" type="number" inputmode="numeric" autocomplete="off" value="6"></div>
+        </div>
+        <div class="field">
+          <label for="weight">Each ball</label>
+          <div class="input"><input id="weight" name="weight" type="number" inputmode="decimal" autocomplete="off" value="250"><span class="unit">g</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="b-ratio">
+      <h2 id="b-ratio">Baker’s percentages</h2>
+      <div class="row">
+        <div class="field">
+          <label for="hydration">Hydration</label>
+          <div class="input"><input id="hydration" name="hydration" type="number" inputmode="decimal" autocomplete="off" value="65"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label for="salt">Salt</label>
+          <div class="input"><input id="salt" name="salt" type="number" inputmode="decimal" autocomplete="off" value="2.8" step="0.1"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label for="yeast">Yeast type</label>
+          <div class="input"><select id="yeast" name="yeast"><option>Instant dry</option><option>Active dry</option><option>Fresh</option><option>Sourdough starter</option></select></div>
+        </div>
+        <div class="field">
+          <label for="yeast-pct">Yeast</label>
+          <div class="input"><input id="yeast-pct" name="yeast-pct" type="number" inputmode="decimal" autocomplete="off" value="0.2" step="0.05"><span class="unit">%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="b-time">
+      <h2 id="b-time">Timing</h2>
+      <div class="row">
+        <div class="field">
+          <label for="cold">Cold proof</label>
+          <div class="input"><input id="cold" name="cold" type="number" inputmode="numeric" autocomplete="off" value="24"><span class="unit">h</span></div>
+        </div>
+        <div class="field">
+          <label for="bake">Bake at</label>
+          <div class="input"><input id="bake" name="bake" type="time" autocomplete="off" value="19:00"></div>
+        </div>
+      </div>
+    </section>
+  </form>
+
+  <section class="result" aria-labelledby="label-title">
+    <div class="compartments" aria-hidden="true">
+      <div class="plastic c-flour"><small>Flour</small><strong>893<span> g</span></strong></div>
+      <div class="plastic c-water"><small>Water</small><strong>580<span> g</span></strong></div>
+      <div class="plastic c-salt"><small>Salt</small><strong>25<span> g</span></strong></div>
+      <div class="plastic c-yeast"><small>Yeast</small><strong>1.8<span> g</span></strong></div>
+    </div>
+
+    <article class="label">
+      <div class="label-head">
+        <h2 id="label-title">Neapolitan, 6&nbsp;×&nbsp;250&nbsp;g</h2>
+        <span>65&nbsp;% water</span>
+      </div>
+      <dl>
+        <div><dt>Flour, tipo 00</dt><dd>893&nbsp;g</dd></div>
+        <div><dt>Water, cool</dt><dd>580&nbsp;g</dd></div>
+        <div><dt>Fine sea salt</dt><dd>25&nbsp;g</dd></div>
+        <div><dt>Instant dry yeast</dt><dd>1.8&nbsp;g</dd></div>
+        <div class="sum"><dt>Dough in all</dt><dd>1,500&nbsp;g</dd></div>
+      </dl>
+      <div class="stub">
+        <span>Mix at 14:00 the day before.<br>Into the fridge at 16:00.</span>
+        <span class="stamp">Ready<br>to mix</span>
+      </div>
+    </article>
+  </section>
+</main>
+</body>
+</html>

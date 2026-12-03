@@ -1,0 +1,32 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (by request, deal 1/3, seed dough-making-calculator-one-f7c5·5c698dc3·2026-12-03·r0)
+ * nav: top bar, wordmark and print · signature: the whole run printed on one long pharmacy label, the rail running down it in DM Mono with a tick at every stop · states: full, five of ten ticked (static design, no logic yet) · dose: white
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V5 · weakest: H, a long label is one surface; three part heads under ink rules break it into weigh, Friday and Saturday */
+/* Hallmark · waive 72 · closed details tray, the measured text is its hidden dough fields · the settings fold under Your dough so the rail and its ticks lead */
+@import url("./kit.css");
+
+.long { display: grid; gap: var(--space-lg); max-width: 40rem; width: 100%; justify-self: center; }
+.long .label-head h2 { font-size: var(--text-2xl); }
+.part { display: grid; gap: var(--space-xs); }
+.part h3 { font-family: var(--font-display); font-size: var(--text-lg); letter-spacing: -0.01em; padding-bottom: var(--space-2xs); border-bottom: var(--rule-hair) solid var(--color-ink); }
+.plain, .line { list-style: none; margin: 0; padding: 0; display: grid; }
+.row { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); padding-block: var(--space-xs); }
+.plain .row { border-bottom: var(--rule-hair) dashed var(--color-rule); }
+.plain .row:last-child { border-bottom: 0; }
+.row b { font-weight: 500; white-space: nowrap; }
+.row small { display: block; font-size: var(--text-sm); color: var(--color-muted); }
+.row .t { margin-right: var(--space-xs); }
+.line .row { align-items: start; }
+.line .row .tick { margin-top: var(--space-3xs); }
+.line .row::before { content: ""; position: absolute; left: 13px; top: calc(var(--space-xs) + 30px); bottom: calc(-1 * var(--space-xs) + 2px); width: 2px; background: var(--color-rule); }
+.line .row:last-child::before { display: none; }
+.line .row.is-done::before { background: var(--color-accent); }
+.row.is-done > span { color: var(--color-muted); }
+.row.is-next > span { color: var(--color-ink); }
+.row.is-next { background: color-mix(in oklab, var(--color-accent-soft) 45%, transparent); margin-inline: calc(-1 * var(--space-xs)); padding-inline: var(--space-xs); border-radius: var(--radius-input); }
+
+@media (min-width: 60rem) {
+  .app { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; column-gap: var(--space-2xl); }
+  .intro, details.tray { grid-column: 1; }
+  .long { grid-column: 2; grid-row: 1 / span 3; }
+}

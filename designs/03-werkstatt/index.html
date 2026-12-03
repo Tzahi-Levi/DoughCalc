@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dough calculator, Werkstatt</title>
+<meta name="description" content="Work out flour, water, salt and yeast in grams for any number of dough balls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="./" aria-label="Dough calculator, home">Dough calculator</a>
+    <div class="bar-actions">
+      <button class="btn" type="button">Ounces</button>
+      <button class="btn btn--primary" type="button">Copy recipe</button>
+    </div>
+  </div>
+</header>
+
+<main class="container app">
+  <div class="title">
+    <h1>Six pizzas for Saturday</h1>
+    <p>Fill in the sheet. The grams and the day below follow it.</p>
+  </div>
+
+  <form class="sheet" aria-label="Dough settings">
+    <fieldset class="cell span-2">
+      <legend class="label">Style</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="style" value="neapolitan" checked><span>Neapolitan</span></label>
+        <label class="choice"><input type="radio" name="style" value="new-york"><span>New York</span></label>
+        <label class="choice"><input type="radio" name="style" value="pan"><span>Pan</span></label>
+        <label class="choice"><input type="radio" name="style" value="focaccia"><span>Focaccia</span></label>
+      </div>
+    </fieldset>
+    <div class="cell">
+      <label for="balls">Dough balls</label>
+      <input id="balls" name="balls" type="number" inputmode="numeric" autocomplete="off" value="6">
+    </div>
+    <div class="cell">
+      <label for="weight">Grams per ball</label>
+      <input id="weight" name="weight" type="number" inputmode="decimal" autocomplete="off" value="250">
+    </div>
+    <div class="cell">
+      <label for="hydration">Hydration, %</label>
+      <input id="hydration" name="hydration" type="number" inputmode="decimal" autocomplete="off" value="65">
+    </div>
+    <div class="cell">
+      <label for="salt">Salt, %</label>
+      <input id="salt" name="salt" type="number" inputmode="decimal" autocomplete="off" value="2.8" step="0.1">
+    </div>
+    <div class="cell">
+      <label for="yeast">Yeast type</label>
+      <select id="yeast" name="yeast"><option>Instant dry</option><option>Active dry</option><option>Fresh</option><option>Sourdough starter</option></select>
+    </div>
+    <div class="cell">
+      <label for="yeast-pct">Yeast, %</label>
+      <input id="yeast-pct" name="yeast-pct" type="number" inputmode="decimal" autocomplete="off" value="0.2" step="0.05">
+    </div>
+  </form>
+
+  <section aria-label="Recipe in grams">
+    <div class="grams">
+      <div class="gram"><strong>893</strong><span>Grams of flour</span></div>
+      <div class="gram"><strong>580</strong><span>Grams of water</span></div>
+      <div class="gram"><strong>25</strong><span>Grams of salt</span></div>
+      <div class="gram"><strong>1.8</strong><span>Grams of yeast</span></div>
+    </div>
+    <div class="grams-foot"><span>Dough in all</span><span>1,500&nbsp;g</span></div>
+  </section>
+
+  <section class="day" aria-labelledby="day-title">
+    <h2 id="day-title">Friday to Saturday</h2>
+    <div class="timeline">
+      <div class="hours" aria-hidden="true"><span>Fri 14:00</span><span>Fri 22:00</span><span>Sat 06:00</span><span>Sat 14:00</span></div>
+      <div class="tracks">
+        <div class="track"><span>Mix and rise, 2&nbsp;h</span><div class="lane"><i class="seg mix" style="grid-column: 1 / 3"></i></div></div>
+        <div class="track"><span>Rest, 27&nbsp;h</span><div class="lane"><i class="seg rest" style="grid-column: 3 / 30"></i></div></div>
+        <div class="track"><span>Bake, 19:00</span><div class="lane"><i class="seg bake" style="grid-column: 30 / 31"></i></div></div>
+      </div>
+      <div class="legend"><span>24&nbsp;h cold at 4&nbsp;°C, then 3&nbsp;h on the bench</span><span>Oven at 450&nbsp;°C</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Hallmark build cache, screenshots and log
+.hallmark/
+# Installed agent skills (reinstall with: npx skills add nutlope/hallmark@hallmark)
+.agents/
+.claude/
+node_modules/

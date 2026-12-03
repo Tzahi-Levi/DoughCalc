@@ -1,0 +1,32 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (by request, deal 1/3, seed dough-making-calculator-one-f7c5·5c698dc3·2026-12-03·r0)
+ * nav: top bar, wordmark and print · signature: finished steps tear down to stamped stubs and the next one opens on the rail with its own done button · states: full, five of ten done (static design, no logic yet) · dose: white
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: E, the ten-cell meter could read as decoration; each cell is one real step, so it is the count */
+/* Hallmark · waive 72 · closed details tray, the measured text is its hidden dough fields · the settings fold under Your dough so the rail and its ticks lead */
+@import url("./kit.css");
+
+.cells { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--space-2xs); }
+.cells i { height: 14px; border-radius: var(--space-2xs); background: var(--color-paper-3); box-shadow: var(--shadow-sunk); }
+.cells i.on { background: var(--color-accent); box-shadow: none; }
+.cells i.next { background: var(--color-accent-soft); box-shadow: inset 0 0 0 1px var(--color-accent); }
+
+.rail h2 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); position: relative; }
+.rail ol::before { content: ""; position: absolute; top: var(--space-md); bottom: var(--space-md); left: 3.4rem; width: 2px; background: var(--color-rule); }
+.step { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.step .when { padding-top: var(--space-sm); }
+.stubbed .when { padding-top: var(--space-xs); }
+.stubbed .card { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-xs) var(--space-md); border-top: var(--rule-hair) dashed var(--color-muted); border-radius: 0 0 var(--radius-input) var(--radius-input); }
+.stubbed .card h3 { font-family: var(--font-body); font-weight: 500; font-size: var(--text-sm); letter-spacing: 0; text-decoration: line-through; text-decoration-color: var(--color-rule); }
+.open .card { gap: var(--space-sm); padding: var(--space-lg); }
+.open .card h3 { font-size: var(--text-2xl); }
+.open .card p { font-size: var(--text-md); }
+.card-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); flex-wrap: wrap; padding-top: var(--space-sm); border-top: var(--rule-hair) dashed var(--color-rule); }
+.card-foot .mono { font-size: var(--text-sm); color: var(--color-ink-2); }
+
+@media (min-width: 60rem) {
+  .app { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; column-gap: var(--space-2xl); }
+  .intro, details.tray { grid-column: 1; }
+  .rail { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (max-width: 40rem) { .bar .bar-actions .btn:last-child { display: inline-flex; } }

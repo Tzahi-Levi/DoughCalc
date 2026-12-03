@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dough calculator, tabs and day bars</title>
+<meta name="description" content="Grams and a timeline for six Neapolitan pizzas, baked on Saturday at 19:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./3-tabs.css">
+</head>
+<body>
+<header class="bar">
+  <div class="container">
+    <a class="wordmark" href="./" aria-label="Dough calculator, home">Dough calculator</a>
+    <div class="bar-actions">
+      <button class="btn" type="button">Ounces</button>
+      <button class="btn btn--primary" type="button">Print</button>
+    </div>
+  </div>
+</header>
+
+<main class="container app">
+  <div class="intro"><h1>Six pizzas on Saturday</h1></div>
+
+  <div class="tabs" role="radiogroup" aria-label="Show">
+    <label class="tab"><input type="radio" name="tab" id="t-dough"><span>Dough</span></label>
+    <label class="tab"><input type="radio" name="tab" id="t-recipe" checked><span>Recipe</span></label>
+    <label class="tab"><input type="radio" name="tab" id="t-time"><span>Timeline</span></label>
+  </div>
+
+  <form class="panel p-dough tray" aria-labelledby="dough-title">
+    <h2 id="dough-title">Your dough</h2>
+    <fieldset class="keys">
+      <legend class="visually-hidden">Style</legend>
+      <label class="key"><input type="radio" name="style" value="neapolitan" checked><span>Neapolitan</span></label>
+      <label class="key"><input type="radio" name="style" value="new-york"><span>New York</span></label>
+      <label class="key"><input type="radio" name="style" value="pan"><span>Pan pizza</span></label>
+      <label class="key"><input type="radio" name="style" value="focaccia"><span>Focaccia</span></label>
+    </fieldset>
+    <div class="fields">
+      <div class="field"><label for="balls">Dough balls</label><div class="input"><input id="balls" name="balls" type="number" inputmode="numeric" autocomplete="off" value="6"></div></div>
+      <div class="field"><label for="weight">Each ball</label><div class="input"><input id="weight" name="weight" type="number" inputmode="decimal" autocomplete="off" value="250"><span class="unit">g</span></div></div>
+      <div class="field"><label for="hydration">Hydration</label><div class="input"><input id="hydration" name="hydration" type="number" inputmode="decimal" autocomplete="off" value="65"><span class="unit">%</span></div></div>
+      <div class="field"><label for="salt">Salt</label><div class="input"><input id="salt" name="salt" type="number" inputmode="decimal" autocomplete="off" value="2.8" step="0.1"><span class="unit">%</span></div></div>
+      <div class="field"><label for="yeast">Yeast type</label><div class="input"><select id="yeast" name="yeast"><option>Instant dry</option><option>Active dry</option><option>Fresh</option><option>Sourdough starter</option></select></div></div>
+      <div class="field"><label for="yeast-pct">Yeast</label><div class="input"><input id="yeast-pct" name="yeast-pct" type="number" inputmode="decimal" autocomplete="off" value="0.2" step="0.05"><span class="unit">%</span></div></div>
+      <div class="field"><label for="cold">Fridge</label><div class="input"><input id="cold" name="cold" type="number" inputmode="numeric" autocomplete="off" value="24"><span class="unit">h</span></div></div>
+      <div class="field"><label for="bake">Bake at</label><div class="input"><input id="bake" name="bake" type="time" autocomplete="off" value="19:00"></div></div>
+    </div>
+  </form>
+
+  <section class="panel p-recipe" aria-labelledby="recipe-title">
+    <h2 id="recipe-title" class="visually-hidden">Recipe</h2>
+    <article class="label">
+      <div class="label-head"><h3>Neapolitan</h3><span>6&nbsp;×&nbsp;250&nbsp;g</span></div>
+      <dl>
+        <div><dt>Flour, tipo 00</dt><dd>893&nbsp;g</dd></div>
+        <div><dt>Water, cool</dt><dd>580&nbsp;g</dd></div>
+        <div><dt>Fine sea salt</dt><dd>25&nbsp;g</dd></div>
+        <div><dt>Instant dry yeast</dt><dd>1.8&nbsp;g</dd></div>
+        <div class="sum"><dt>Dough in all</dt><dd>1,500&nbsp;g</dd></div>
+      </dl>
+      <div class="stub"><span>Mix Friday 14:00</span><span class="stamp">Ready to mix</span></div>
+    </article>
+  </section>
+
+  <section class="panel p-time" aria-labelledby="time-title">
+    <h2 id="time-title">Two days, to scale</h2>
+
+    <div class="daybar plastic t-friday">
+      <div class="daybar-head"><h3>Friday</h3><span>14:00 to midnight</span></div>
+      <div class="track" aria-hidden="true">
+        <i class="seg seg--work" style="--s: 14; --e: 14.25"></i>
+        <i class="seg seg--rise" style="--s: 14.25; --e: 16"></i>
+        <i class="seg seg--cold" style="--s: 16; --e: 24"></i>
+      </div>
+      <div class="ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    </div>
+
+    <div class="daybar plastic t-saturday">
+      <div class="daybar-head"><h3>Saturday</h3><span>midnight to 19:00</span></div>
+      <div class="track" aria-hidden="true">
+        <i class="seg seg--cold" style="--s: 0; --e: 16"></i>
+        <i class="seg seg--bench" style="--s: 16; --e: 19"></i>
+        <i class="mark" style="--s: 18"></i>
+        <i class="seg seg--work" style="--s: 19; --e: 19.5"></i>
+      </div>
+      <div class="ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    </div>
+
+    <ol class="key-list">
+      <li><time>14:00</time><i class="swatch seg--work"></i><span>Friday, mix and knead for 15 minutes</span></li>
+      <li><time>14:15</time><i class="swatch seg--rise"></i><span>Bulk rise, covered, until 16:00</span></li>
+      <li><time>16:00</time><i class="swatch seg--cold"></i><span>Ball, then 24 hours in the fridge</span></li>
+      <li><time>16:00</time><i class="swatch seg--bench"></i><span>Saturday, 3 hours on the bench</span></li>
+      <li><time>18:00</time><i class="swatch swatch--mark"></i><span>Heat the oven with the stone in</span></li>
+      <li><time>19:00</time><i class="swatch seg--work"></i><span>Bake, one pizza at a time</span></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

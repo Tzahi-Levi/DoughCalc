@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torn stubs, three labels</title>
+<meta name="description" content="Three torn-stub layouts of the dough calculator that lean on the pharmacy label.">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: none, a neutral index for comparing five layouts · states: full · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H5 E5 S3 R5 V3 · weakest: S, a chooser is plain on purpose; the screenshots carry it */
+:root {
+  --color-paper: oklch(97% 0.005 80); --color-paper-2: oklch(93% 0.008 80); --color-ink: oklch(20% 0.01 80); --color-muted: oklch(46% 0.01 80); --color-rule: oklch(86% 0.008 80);
+  --color-focus: oklch(45% 0.14 160);
+  --font-body: ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-sm: 0.875rem; --text-md: 1rem; --text-xl: 1.44rem; --text-3xl: 2.074rem;
+  --dur-short: 220ms; --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.5; }
+.container { width: 100%; max-width: 1440px; margin-inline: auto; padding: var(--space-2xl) var(--space-xl); }
+h1 { text-wrap: balance; margin: 0 0 var(--space-xs); font-size: var(--text-3xl); letter-spacing: -0.02em; line-height: 1.1; }
+header p { margin: 0 0 var(--space-xl); color: var(--color-muted); max-width: 64ch; }
+header a { color: inherit; }
+header a:hover { color: var(--color-muted); }
+header a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xl); }
+.row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 7fr); gap: var(--space-lg); align-items: start; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.row h2 { margin: 0 0 var(--space-xs); font-size: var(--text-xl); }
+.row p { margin: 0 0 var(--space-md); color: var(--color-muted); }
+.open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-ink); border-radius: 10px; color: var(--color-ink); text-decoration: none; font-weight: 500; transition: background-color var(--dur-short) var(--ease-out); }
+.open:hover { background: var(--color-paper-2); }
+.open:active { transform: translateY(1px); }
+.open:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.phone { height: 520px; overflow: clip; border: 1px solid var(--color-rule); border-radius: 18px; }
+.phone img, .desk img { display: block; width: 100%; height: auto; }
+.desk { border: 1px solid var(--color-rule); }
+@media (max-width: 60rem) {
+  .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .row > div:first-child { grid-column: 1 / -1; }
+  .container { padding: var(--space-xl) var(--space-md); }
+}
+@media (max-width: 40rem) { .row { grid-template-columns: minmax(0, 1fr); } .desk { display: none; } }
+</style>
+</head>
+<body>
+<main class="container">
+  <header>
+    <h1>Torn stubs, with the label back</h1>
+    <p>Three takes on torn stubs where the pharmacy label carries the design: grained paper, DM Mono, dashed rules, perforations and stamps. Same moment as before: 5 of 10 steps done, the bulk rise at 14:15 next. Back to the <a href="../rail/index.html">label rail checklists</a>.</p>
+  </header>
+  <ul class="list">
+    <li class="row">
+      <div><h2>1. Label roll</h2><p>Torn stubs with every step printed as its own pharmacy label. Finished ones tear down to a perforated stub with a stamp. The next one is a full label with rest, where and until, and a Tear off button.</p><a class="open" href="./1-label-roll.html">Open</a></div>
+      <div class="phone"><img src="./previews/1-label-roll-phone.png" width="375" height="1323" alt="Label roll on a phone"></div>
+      <div class="desk"><img src="./previews/1-label-roll-desktop.png" width="1440" height="900" alt="Label roll on a computer"></div>
+    </li>
+    <li class="row">
+      <div><h2>2. Tear-off pad</h2><p>The next step is the top sheet of a pad. The steps still to come show as label edges underneath, and torn ones sit above as stubs. The recipe label stays beside it.</p><a class="open" href="./2-tear-pad.html">Open</a></div>
+      <div class="phone"><img src="./previews/2-tear-pad-phone.png" width="375" height="1637" alt="Tear-off pad on a phone"></div>
+      <div class="desk"><img src="./previews/2-tear-pad-desktop.png" width="1440" height="900" alt="Tear-off pad on a computer"></div>
+    </li>
+    <li class="row">
+      <div><h2>3. Ticket stubs</h2><p>Each step is a ticket: its time on a stub behind a perforation, the step on the main part. A torn ticket leaves only the stub and its stamp. The recipe label holds the progress cells.</p><a class="open" href="./3-ticket-stubs.html">Open</a></div>
+      <div class="phone"><img src="./previews/3-ticket-stubs-phone.png" width="375" height="1647" alt="Ticket stubs on a phone"></div>
+      <div class="desk"><img src="./previews/3-ticket-stubs-desktop.png" width="1440" height="900" alt="Ticket stubs on a computer"></div>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

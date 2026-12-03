@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label rail, five checklists</title>
+<meta name="description" content="Five label-rail layouts of the dough calculator with tick-offs and a progress bar.">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: none, a neutral index for comparing five layouts · states: full · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H5 E5 S3 R5 V3 · weakest: S, a chooser is plain on purpose; the screenshots carry it */
+:root {
+  --color-paper: oklch(97% 0.005 80); --color-paper-2: oklch(93% 0.008 80); --color-ink: oklch(20% 0.01 80); --color-muted: oklch(46% 0.01 80); --color-rule: oklch(86% 0.008 80);
+  --color-focus: oklch(45% 0.14 160);
+  --font-body: ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-sm: 0.875rem; --text-md: 1rem; --text-xl: 1.44rem; --text-3xl: 2.074rem;
+  --dur-short: 220ms; --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.5; }
+.container { width: 100%; max-width: 1440px; margin-inline: auto; padding: var(--space-2xl) var(--space-xl); }
+h1 { text-wrap: balance; margin: 0 0 var(--space-xs); font-size: var(--text-3xl); letter-spacing: -0.02em; line-height: 1.1; }
+header p { margin: 0 0 var(--space-xl); color: var(--color-muted); max-width: 64ch; }
+header a { color: inherit; }
+header a:hover { color: var(--color-muted); }
+header a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xl); }
+.row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 7fr); gap: var(--space-lg); align-items: start; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.row h2 { margin: 0 0 var(--space-xs); font-size: var(--text-xl); }
+.row p { margin: 0 0 var(--space-md); color: var(--color-muted); }
+.open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-ink); border-radius: 10px; color: var(--color-ink); text-decoration: none; font-weight: 500; transition: background-color var(--dur-short) var(--ease-out); }
+.open:hover { background: var(--color-paper-2); }
+.open:active { transform: translateY(1px); }
+.open:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.phone { height: 520px; overflow: clip; border: 1px solid var(--color-rule); border-radius: 18px; }
+.phone img, .desk img { display: block; width: 100%; height: auto; }
+.desk { border: 1px solid var(--color-rule); }
+@media (max-width: 60rem) {
+  .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .row > div:first-child { grid-column: 1 / -1; }
+  .container { padding: var(--space-xl) var(--space-md); }
+}
+@media (max-width: 40rem) { .row { grid-template-columns: minmax(0, 1fr); } .desk { display: none; } }
+</style>
+</head>
+<body>
+<main class="container">
+  <header>
+    <h1>Label rail, five ways to tick it off</h1>
+    <p>All five keep the label rail and add ticks and a progress bar. Each shows the same moment: everything weighed and the dough mixed, so 5 of 10 steps are done and the bulk rise at 14:15 is next. Back to the <a href="../dose/index.html">Dose layouts</a>, or on to the <a href="../stubs/index.html">torn stubs with labels</a>.</p>
+  </header>
+  <ul class="list">
+    <li class="row">
+      <div><h2>1. Rail that fills</h2><p>Closest to the label rail. Each step has a round tick on the rail, and the line turns green as steps are done. The weighing card holds its own four ticks.</p><a class="open" href="./1-rail-fill.html">Open</a></div>
+      <div class="phone"><img src="./previews/1-rail-fill-phone.png" width="375" height="1204" alt="Rail that fills on a phone"></div>
+      <div class="desk"><img src="./previews/1-rail-fill-desktop.png" width="1440" height="900" alt="Rail that fills on a computer"></div>
+    </li>
+    <li class="row">
+      <div><h2>2. Sticky count</h2><p>A strip under the top bar stays on screen and names the next step and how many are done. Weighing is a ticked label, and each rail card has its own tick box.</p><a class="open" href="./2-sticky-count.html">Open</a></div>
+      <div class="phone"><img src="./previews/2-sticky-count-phone.png" width="375" height="1441" alt="Sticky count on a phone"></div>
+      <div class="desk"><img src="./previews/2-sticky-count-desktop.png" width="1440" height="900" alt="Sticky count on a computer"></div>
+    </li>
+    <li class="row">
+      <div><h2>3. Torn stubs</h2><p>Finished steps shrink to thin stamped stubs. The next step opens into a large card with a Mark done button. The progress bar is ten cells, one per step.</p><a class="open" href="./3-stubs.html">Open</a></div>
+      <div class="phone"><img src="./previews/3-stubs-phone.png" width="375" height="1179" alt="Torn stubs on a phone"></div>
+      <div class="desk"><img src="./previews/3-stubs-desktop.png" width="1440" height="900" alt="Torn stubs on a computer"></div>
+    </li>
+    <li class="row">
+      <div><h2>4. One long label</h2><p>The whole run printed on one tall pharmacy label: progress at the top, then weighing, Friday and Saturday, with the rail running down it.</p><a class="open" href="./4-long-label.html">Open</a></div>
+      <div class="phone"><img src="./previews/4-long-label-phone.png" width="375" height="1472" alt="One long label on a phone"></div>
+      <div class="desk"><img src="./previews/4-long-label-desktop.png" width="1440" height="900" alt="One long label on a computer"></div>
+    </li>
+    <li class="row">
+      <div><h2>5. Next step first</h2><p>A large label shows only what to do now, with its time, a progress bar and Mark done. The full rail of ticked steps sits underneath.</p><a class="open" href="./5-next-first.html">Open</a></div>
+      <div class="phone"><img src="./previews/5-next-first-phone.png" width="375" height="1279" alt="Next step first on a phone"></div>
+      <div class="desk"><img src="./previews/5-next-first-desktop.png" width="1440" height="900" alt="Next step first on a computer"></div>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

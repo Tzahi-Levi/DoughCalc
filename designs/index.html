@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dough calculator, five designs</title>
+<meta name="description" content="Five visual directions for a one-page dough calculator, static and without logic.">
+<style>
+/* Hallmark · shape: app screen · genre: editorial · theme: none, a neutral index for comparing five designs · states: full · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H5 E5 S3 R5 V3 · weakest: S, a chooser is plain on purpose; the screenshots carry it */
+:root {
+  --color-paper: oklch(97% 0.005 80); --color-ink: oklch(20% 0.01 80); --color-muted: oklch(46% 0.01 80); --color-rule: oklch(86% 0.008 80);
+  --color-focus: oklch(50% 0.15 45);
+  --font-body: ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-sm: 0.875rem; --text-md: 1rem; --text-xl: 1.44rem; --text-3xl: 2.074rem;
+  --dur-short: 220ms; --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.5; }
+.container { width: 100%; max-width: 1440px; margin-inline: auto; padding: var(--space-2xl) var(--space-xl); }
+h1 { text-wrap: balance; margin: 0 0 var(--space-xs); font-size: var(--text-3xl); letter-spacing: -0.02em; line-height: 1.1; }
+header p { margin: 0 0 var(--space-xl); color: var(--color-muted); max-width: 60ch; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); }
+.grid li:first-child { grid-column: 1 / -1; }
+.grid a { display: grid; gap: var(--space-sm); color: inherit; text-decoration: none; }
+.grid a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule); transition: transform var(--dur-short) var(--ease-out); }
+.grid a:hover .shot { transform: translateY(-2px); }
+.grid a:active .shot { transform: translateY(0); }
+.name { font-size: var(--text-xl); font-weight: 600; }
+.grid a:hover .name { text-decoration: underline; text-underline-offset: 0.2em; }
+.grid p { margin: 0; color: var(--color-muted); max-width: 60ch; }
+@media (max-width: 48rem) { .grid { grid-template-columns: minmax(0, 1fr); } .container { padding: var(--space-xl) var(--space-md); } }
+@media (prefers-reduced-motion: reduce) { .shot { transition: none; } }
+</style>
+</head>
+<body>
+<main class="container">
+  <header>
+    <h1>Five designs for the dough calculator</h1>
+    <p>Next round: <a href="./dose/index.html">five Dose layouts with a timeline</a>. Static screens with no logic yet. Each uses the same example: six Neapolitan balls of 250&nbsp;g at 65&nbsp;% hydration.</p>
+  </header>
+  <ul class="grid">
+    <li><a href="./01-kiln/index.html"><img class="shot" src="./previews/01-kiln.png" width="1440" height="900" alt="Kiln: dark screen with a temperature-keyed schedule"><span class="name">1. Kiln</span><p>Dark and warm, like a pizza oven at night. The schedule marks each stage by its heat, from 4&nbsp;°C in the fridge to 450&nbsp;°C on the stone.</p></a></li>
+    <li><a href="./02-dose/index.html"><img class="shot" src="./previews/02-dose.png" width="1440" height="900" alt="Dose: daylight screen with a printed weighing label"><span class="name">2. Dose</span><p>Soft daylight and tinted plastic. The recipe prints as a weighing label, with one compartment per ingredient.</p></a></li>
+    <li><a href="./03-werkstatt/index.html"><img class="shot" src="./previews/03-werkstatt.png" width="1440" height="900" alt="Werkstatt: ruled grid with a colour-coded timeline"><span class="name">3. Werkstatt</span><p>A Bauhaus ruled sheet. Big boxed grams and a timeline from Friday to Saturday, coded yellow for mixing, red for resting and blue for baking.</p></a></li>
+    <li><a href="./04-sticker/index.html"><img class="shot" src="./previews/04-sticker.png" width="1440" height="900" alt="Sticker: bold pink and lime die-cut cards"><span class="name">4. Sticker</span><p>Loud and playful. The ball count is the biggest thing on the screen, with steppers on a lime panel and die-cut cards for the grams.</p></a></li>
+    <li><a href="./05-studio/index.html"><img class="shot" src="./previews/05-studio.png" width="1440" height="900" alt="Studio: proof sheet with ingredients drawn to scale"><span class="name">5. Studio</span><p>An editorial proof sheet. The baker’s formula is drawn to scale, each ingredient measured against the flour.</p></a></li>
+  </ul>
+</main>
+</body>
+</html>

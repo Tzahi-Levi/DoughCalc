@@ -1,0 +1,28 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (by request, deal 1/3, seed dough-making-calculator-one-f7c5·5c698dc3·2026-12-03·r0)
+ * nav: top bar, wordmark and print · signature: every step printed as its own pharmacy label down the rail, finished ones torn down to a perforated stub and stamped · states: full, five of ten torn off (static design, no logic yet) · dose: white
+ * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: V, closest to Torn stubs by request; the label now does the work the plain card did */
+/* Hallmark · waive 72 · closed details tray, the measured text is its hidden dough fields · the settings fold under Your dough so the labels lead */
+@import url("./kit.css");
+
+.rail h2 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); position: relative; }
+.rail ol::before { content: ""; position: absolute; top: var(--space-md); bottom: var(--space-md); left: 3.4rem; width: 2px; background: var(--color-rule); }
+.step { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.step .when { padding-top: var(--space-sm); }
+.gone .when { padding-top: var(--space-sm); }
+.gone .label { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-md) var(--space-md) var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); box-shadow: 0 0 0 1px var(--color-rule); text-decoration: line-through; text-decoration-color: var(--color-rule); }
+.gone .stamp { text-decoration: none; }
+.now .label { box-shadow: var(--shadow-lift), 0 0 0 2px var(--color-accent); rotate: -0.6deg; }
+.now .label-head h3 { font-size: var(--text-2xl); }
+.now .label-head > span { font-size: var(--text-sm); color: var(--color-accent-deep); }
+.later .label { padding: var(--space-sm) var(--space-md); box-shadow: 0 0 0 1px var(--color-rule), 0 6px 14px -10px var(--color-muted); }
+.later .label-head { padding-bottom: var(--space-2xs); border-bottom-style: dashed; border-bottom-color: var(--color-rule); }
+.later .label-head h3 { font-size: var(--text-md); }
+.later p { padding-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+
+@media (min-width: 60rem) {
+  .app { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; column-gap: var(--space-2xl); }
+  .intro, details.tray { grid-column: 1; }
+  .rail { grid-column: 2; grid-row: 1 / span 3; }
+}
