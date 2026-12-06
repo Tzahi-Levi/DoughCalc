@@ -88,7 +88,14 @@ Every timed step also shows the visible cue (for example "until about 1.5 × its
 - The step's name is the title; the body gives its note and when it ends. Weigh out and the mix that follows start together and give one notice.
 - Torn-off steps are skipped. The check runs every 15 seconds against the current plan, so a changed plan or bake time is picked up at once. A step is announced once; one that is more than 10 minutes late (the page was asleep) is dropped, not announced late.
 - No notification is shown inside the quiet hours.
-- It works while the page is open, also in a background tab. It cannot wake a closed page; that needs an installed app (see the phone widget issue).
+- It works while the page is open, also in a background tab, or while the installed app is running. It cannot wake a closed page: that would need a push server, which this app does not have.
+
+## Installable app and the next-step notification
+
+- The page is installable (`manifest.webmanifest`, icons, a service worker `sw.js`): "Add to home screen" on a phone gives it its own icon and window. The service worker keeps the app working offline (network first, the cache when offline) and shows notifications, which phones need. It runs only over https or localhost, never from a local file.
+- A second switch under Reminders, "Keep the next step in my notifications", keeps one quiet notification (tag `next-step`, no sound, stays until swiped) with the first label not yet torn off: "Next: Mix, Mon at 20:35", or "Now: Mix, until 20:50" once it has started. It updates when a label is torn off, the plan changes or a step begins (checked every 30 s) and goes away when the switch is turned off or every label is done.
+- It names clock times, never "in 20 min", so it stays true while the app is closed. It only changes while the app is open.
+- This is the closest a web page gets to a phone widget. A real home-screen widget needs a native app (not built).
 
 ## Saved recipes
 
@@ -105,5 +112,6 @@ Every timed step also shows the visible cue (for example "until about 1.5 × its
 - `index.html`: the page.
 - `app/calc.js`: the pure maths (presets, ingredients, fermentation, schedule), usable from Node for tests.
 - `app/app.js`: the page wiring, rendering and saving.
+- `manifest.webmanifest`, `sw.js`, `icons/`: the installable app, offline copy and notifications.
 - `app/*.css`: the Dose tokens, base, kit and the Label roll page styles.
 - `tests/calc.test.js`: checks for the maths (`node tests/calc.test.js`).

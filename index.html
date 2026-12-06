@@ -7,6 +7,10 @@
 <meta name="description" content="Grams and a timed plan for pizza and bread dough, worked back from when you want to bake.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#faf7ef">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="stylesheet" href="./app/app.css">
 </head>
 <body>
@@ -155,6 +159,10 @@
             <label class="key"><input type="checkbox" name="notify" id="notify"><span>Tell me when a step is due</span></label>
           </div>
           <small class="help" id="notify-help" aria-live="polite"></small>
+          <div class="keys">
+            <label class="key"><input type="checkbox" name="widget" id="widget"><span>Keep the next step in my notifications</span></label>
+          </div>
+          <small class="help" id="widget-help" aria-live="polite"></small>
         </fieldset>
       </section>
     </form>
