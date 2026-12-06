@@ -79,6 +79,7 @@
     s.roomC = 22;
     s.fridgeC = 4;
     s.lock = 'yeast';
+    s.pfFlour = 'flour1';
     s.units = 'metric';
     s.quietOn = true;
     s.quietFrom = '23:00';
@@ -196,10 +197,17 @@
     var pfYeastPct = pfType === 'none' ? 0 : (K / (pfHours * R)) * (pfType === 'biga' ? 0.8 : 1);
     var pfYeastIdy = pfFlour * pfYeastPct / 100;
     var eggW = TF * eggs / 100;
-    var mixFlour = TF - starterFlour - pfFlour;
-    var flour2 = TF * flour2Pct / 100;
-    var flour1 = mixFlour - flour2;
-    if (flour1 < 0) { flour2 = mixFlour; flour1 = 0; }
+    /* the preferment's flour comes out of the main or the second flour, so the totals still add up */
+    var avail1 = Math.max(0, TF - TF * flour2Pct / 100 - starterFlour);
+    var avail2 = TF * flour2Pct / 100;
+    var pfFromSecond = s.pfFlour === 'flour2';
+    var pfTakeA = Math.min(pfFlour, pfFromSecond ? avail2 : avail1);
+    var pfTakeB = Math.min(pfFlour - pfTakeA, pfFromSecond ? avail1 : avail2);
+    var pf1 = pfFromSecond ? pfTakeB : pfTakeA;
+    var pf2 = pfFromSecond ? pfTakeA : pfTakeB;
+    if (pfType !== 'none' && pfFromSecond && pfTakeB > 0.05) warnings.push('The second flour is only ' + Math.round(flour2Pct) + ' % of the flour, so part of the ' + pfType + ' uses the main flour. Raise the second flour share to use more of it.');
+    var flour1 = avail1 - pf1;
+    var flour2 = avail2 - pf2;
     var water = TF * hyd / 100 - starterWater - pfWater - eggW * EGG_WATER;
     if (water < 0) warnings.push('The eggs, starter and preferment already hold more water than this hydration allows.');
     var factor = starter ? 1 : (YEAST_FACTOR[s.yeastType] || 1);
@@ -220,10 +228,11 @@
     if (eggs > 0) main.push({ id: 'eggs', name: 'Eggs, about ' + Math.max(1, Math.round(eggW / EGG_GRAMS)), g: eggW });
 
     var pfList = pfType === 'none' ? null : [
-      { id: 'pfFlour', name: s.flour1 || 'Flour', g: pfFlour },
+      { id: 'pfFlour', name: s.flour1 || 'Flour', g: pf1 },
+      { id: 'pfFlour2', name: s.flour2 || 'Second flour', g: pf2 },
       { id: 'pfWater', name: 'Water', g: pfWater },
       { id: 'pfYeast', name: yeastName, g: pfYeast }
-    ];
+    ].filter(function (x) { return x.id !== 'pfFlour2' || x.g > 0.05; });
     var feed = starter ? [
       { id: 'sFlour', name: 'Flour', g: starterFlour },
       { id: 'sWater', name: 'Water', g: starterWater },
