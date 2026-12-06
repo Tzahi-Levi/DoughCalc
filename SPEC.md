@@ -82,6 +82,14 @@ Every timed step also shows the visible cue (for example "until about 1.5 × its
 - Every change is shown as a note ("Fridge time is 20 h 30 min instead of 24 h…"). Steps tied to the bake time (warm-up, oven, bake) or a same-day dough with nothing to stretch are not moved; the note names them and suggests moving the bake time or the quiet hours.
 - With yeast locked, a longer or shorter fridge also changes the bulk and warm-up times; with times locked, it changes the yeast. The search recalculates the whole plan for each try.
 
+## Reminders
+
+- A switch under "Your kitchen" (off by default, personal like the quiet hours) turns on a browser notification for each step when its time arrives. The browser's permission is asked only when it is switched on; if it is blocked or unsupported (a page that is not https and not a local file), the switch says so and stays off.
+- The step's name is the title; the body gives its note and when it ends. Weigh out and the mix that follows start together and give one notice.
+- Torn-off steps are skipped. The check runs every 15 seconds against the current plan, so a changed plan or bake time is picked up at once. A step is announced once; one that is more than 10 minutes late (the page was asleep) is dropped, not announced late.
+- No notification is shown inside the quiet hours.
+- It works while the page is open, also in a background tab. It cannot wake a closed page; that needs an installed app (see the phone widget issue).
+
 ## Saved recipes
 
 - A "Saved recipes" block at the top of Your dough: a name field, Save (Update when the name is the recipe in use) and the list of saved recipes.

@@ -81,6 +81,7 @@
     s.lock = 'yeast';
     s.pfFlour = 'flour1';
     s.units = 'metric';
+    s.notify = false;
     s.quietOn = true;
     s.quietFrom = '23:00';
     s.quietTo = '07:00';
@@ -379,7 +380,7 @@
   }
 
   var api = { PRESETS: PRESETS, defaults: defaults, calculate: calculate, roomRate: roomRate, coldRate: coldRate,
-    fmtHours: fmtHours, fmtMinutes: fmtMinutes, inQuiet: inQuiet, nextDefaultBake: nextDefaultBake, K: K };
+    fmtHours: fmtHours, fmtMinutes: fmtMinutes, inQuiet: inQuiet, minutesOf: minutesOf, nextDefaultBake: nextDefaultBake, K: K };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DoughCalc = api;
 })(this);
