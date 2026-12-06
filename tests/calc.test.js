@@ -112,4 +112,24 @@ t('steps tied to the bake time are reported when they cannot move', () => {
   assert(r.warnings.some(w => /quiet hours/.test(w)));
 });
 
+t('the preferment flour can come from the second flour and the flour still adds up', () => {
+  const base = { preset: 'neapolitan', bakeAt: bake, preferment: 'poolish', pfShare: 20, flour2Pct: 40 };
+  const g = (r, id) => (r.steps.find(s => s.id === 'pf').items.find(i => i.id === id) || { g: 0 }).g;
+  const mixG = (r, id) => (r.steps.find(s => s.id === 'weigh').items.find(i => i.id === id) || { g: 0 }).g;
+  const a = D.calculate({ ...base, pfFlour: 'flour2' });
+  const b = D.calculate({ ...base, pfFlour: 'flour1' });
+  assert(Math.abs(g(a, 'pfFlour2') - a.totalFlour * 0.2) < 0.01 && g(a, 'pfFlour') < 0.01);
+  assert(Math.abs(g(b, 'pfFlour') - b.totalFlour * 0.2) < 0.01 && g(b, 'pfFlour2') < 0.01);
+  [a, b].forEach(r => {
+    const f1 = g(r, 'pfFlour') + mixG(r, 'flour1'), f2 = g(r, 'pfFlour2') + mixG(r, 'flour2');
+    assert(Math.abs(f1 + f2 - r.totalFlour) < 0.01);
+    assert(Math.abs(f2 - r.totalFlour * 0.4) < 0.01);
+  });
+});
+
+t('a preferment that needs more second flour than there is takes the rest from the main flour', () => {
+  const r = D.calculate({ preset: 'neapolitan', bakeAt: bake, preferment: 'biga', pfShare: 30, flour2Pct: 10, pfFlour: 'flour2' });
+  assert(r.warnings.some(w => /second flour/.test(w)));
+});
+
 console.log(n + ' checks passed');

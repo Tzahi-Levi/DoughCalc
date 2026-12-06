@@ -10,7 +10,7 @@ A one-page dough calculator for pizza and bread, built on the **Label roll** des
 | Size | Number of pieces and weight of each (balls, pans, trays, loaves, baguettes). |
 | Baker's % (of total flour) | Hydration, salt, oil, sugar or honey, eggs. A flour blend: a main flour and an optional second flour with its % of total flour. |
 | Yeast | Type: instant dry, active dry, fresh, sourdough starter. Commercial yeast as a % of total flour (instant equivalent). Starter as a % of total flour plus its own hydration. |
-| Preferment | None, poolish or biga (commercial yeast only). Share of total flour, its hydration (poolish 100 %, biga about 50 %), and how many hours it ferments at room temperature. A sourdough starter brings its own "feed the starter" step instead. |
+| Preferment | None, poolish or biga (commercial yeast only). Share of total flour, its hydration (poolish 100 %, biga about 50 %), and how many hours it ferments at room temperature. A sourdough starter brings its own "feed the starter" step instead. The preferment's flour is chosen: the main flour or the second flour. |
 | Time and temperature | Bake day and time, fridge hours (0 = same-day dough), room temperature, fridge temperature. |
 | Lock | **Yeast locked** (default): temperature sets the room-temperature step times. **Times locked**: the preset's step times stay, temperature sets the yeast. |
 | Units | Grams and °C, with a toggle to ounces and °F. |
@@ -25,6 +25,7 @@ All percentages are of the total flour (TF), which includes the flour inside a s
 - `W = TF × (100 + hydration + salt + yeast + oil + sugar + 0.25 × eggs) / 100`, so `TF = W × 100 / that sum`. (Eggs are about 75 % water; that water counts toward hydration, the other 25 % is solids.)
 - Starter: weight `S = TF × starter %`, its flour `S / (1 + starter hydration)`, its water the rest.
 - Preferment: flour `TF × share`, water `preferment flour × preferment hydration`, yeast for its own fermentation (below).
+- The preferment's flour comes out of the main or the second flour (the "Its flour" choice). If the second flour share is too small to cover it, the rest comes from the main flour and a note says so.
 - Final mix: flour = TF − starter flour − preferment flour, split by the blend; water = TF × hydration − starter water − preferment water − egg water.
 - Yeast type conversion from instant dry: active dry × 1.25, fresh × 3.
 - Eggs shown in grams and as an approximate count at 50 g each.
