@@ -5,6 +5,8 @@
   var D = window.DoughCalc;
   var KEY = 'doughcalc.v1';
   var form = document.getElementById('form');
+  var kitchen = document.getElementById('kitchen-form');
+  var forms = [form, kitchen];
   var $ = function (id) { return document.getElementById(id); };
 
   var TEMP_FIELDS = ['roomC', 'fridgeC', 'ovenC'];
@@ -38,7 +40,7 @@
 
   /* ---------- saved recipes ---------- */
   var RKEY = 'doughcalc.recipes.v1';
-  var PERSONAL = ['bakeAt', 'units', 'quietOn', 'quietFrom', 'quietTo'];
+  var PERSONAL = ['bakeAt', 'units', 'roomC', 'fridgeC', 'quietOn', 'quietFrom', 'quietTo'];
   var NOT_IN_RECIPE = PERSONAL.concat(['recipeName']);
   function loadRecipes() {
     try { var raw = localStorage.getItem(RKEY); var list = raw ? JSON.parse(raw) : []; return Array.isArray(list) ? list : []; } catch (e) { return []; }
@@ -81,7 +83,7 @@
 
   /* ---------- form <-> state ---------- */
   function fillForm() {
-    Array.prototype.forEach.call(form.elements, function (el) {
+    forms.forEach(function (f) { Array.prototype.forEach.call(f.elements, function (el) {
       if (!el.name || !(el.name in state)) return;
       var v = state[el.name];
       if (el.type === 'radio') { el.checked = el.value === v; return; }
@@ -89,7 +91,7 @@
       if (TEMP_FIELDS.indexOf(el.name) >= 0) v = cToShow(Number(v));
       if (MASS_FIELDS.indexOf(el.name) >= 0) v = gToShow(Number(v));
       el.value = v;
-    });
+    }); });
     document.querySelectorAll('[data-unit="temp"]').forEach(function (u) { u.textContent = us() ? '°F' : '°C'; });
     document.querySelectorAll('[data-unit="mass"]').forEach(function (u) { u.textContent = us() ? 'oz' : 'g'; });
     $('units-btn').textContent = us() ? '°C and grams' : '°F and oz';
@@ -108,6 +110,12 @@
     state[el.name] = v;
   }
 
+  kitchen.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el.name) return;
+    readField(el);
+    update();
+  });
   form.addEventListener('input', function (e) {
     var el = e.target;
     if (!el.name || el.readOnly) return;
@@ -124,7 +132,7 @@
       fillForm();
       return;
     }
-    var keep = { roomC: state.roomC, fridgeC: state.fridgeC, lock: state.lock };
+    var keep = { lock: state.lock };
     PERSONAL.forEach(function (k) { keep[k] = state[k]; });
     state = D.defaults(el.value);
     Object.keys(keep).forEach(function (k) { state[k] = keep[k]; });
@@ -340,6 +348,7 @@
     $('title').textContent = r.presetName + ' on ' + dayLong(r.bakeAt) + ' at ' + hhmm(r.bakeAt);
     document.title = r.presetName + ', dough calculator';
     renderRecipes();
+    $('kitchen-summary').textContent = fmtTemp(state.roomC) + ' room, ' + fmtTemp(state.fridgeC) + ' fridge' + (state.quietOn ? ', quiet ' + state.quietFrom + ' to ' + state.quietTo : '');
     $('summary').textContent = (state.recipeName ? state.recipeName + ', ' : '') + r.pieces + ' × ' + fmtMass(r.weight) + ', ' + round(r.hydration, 1) + ' %';
     var total = r.steps.length;
     var cells = '';

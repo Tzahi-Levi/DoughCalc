@@ -11,7 +11,8 @@ A one-page dough calculator for pizza and bread, built on the **Label roll** des
 | Baker's % (of total flour) | Hydration, salt, oil, sugar or honey, eggs. A flour blend: a main flour and an optional second flour with its % of total flour. |
 | Yeast | Type: instant dry, active dry, fresh, sourdough starter. Commercial yeast as a % of total flour (instant equivalent). Starter as a % of total flour plus its own hydration. |
 | Preferment | None, poolish or biga (commercial yeast only). Share of total flour, its hydration (poolish 100 %, biga about 50 %), and how many hours it ferments at room temperature. A sourdough starter brings its own "feed the starter" step instead. The preferment's flour is chosen: the main flour or the second flour. |
-| Time and temperature | Bake day and time, fridge hours (0 = same-day dough), room temperature, fridge temperature. |
+| Time | Bake day and time, fridge hours (0 = same-day dough). |
+| Your kitchen | Room temperature, fridge temperature and the quiet hours. A separate fold, set once and kept: styles and recipes never change them. |
 | Lock | **Yeast locked** (default): temperature sets the room-temperature step times. **Times locked**: the preset's step times stay, temperature sets the yeast. |
 | Units | Grams and °C, with a toggle to ounces and °F. |
 
@@ -72,7 +73,7 @@ Every timed step also shows the visible cue (for example "until about 1.5 × its
 
 ## Quiet hours
 
-- On by default, 23:00 to 07:00, set under "When and how warm". They are a personal setting: switching style or loading a recipe keeps them, and recipes do not store them.
+- On by default, 23:00 to 07:00, set under "Your kitchen", a second fold beside "Your dough". They are a personal setting: switching style or loading a recipe keeps them, and recipes do not store them.
 - No step you act on should start inside them (every label's start time, including heating the oven).
 - What can stretch, in this order:
   1. **The fridge** moves everything before it. Its length may change from 25 % shorter (at most 6 h shorter, never under 6 h) to 12 h longer, in 15-minute steps; the smallest change that clears the night wins.
@@ -84,7 +85,7 @@ Every timed step also shows the visible cue (for example "until about 1.5 × its
 ## Saved recipes
 
 - A "Saved recipes" block at the top of Your dough: a name field, Save (Update when the name is the recipe in use) and the list of saved recipes.
-- A recipe stores every dough setting (preset, size, percentages, yeast, preferment, temperatures, fridge hours, lock, oven). It does not store the bake time or the units, which stay as you set them when a recipe loads.
+- A recipe stores every dough setting (preset, size, percentages, yeast, preferment, fridge hours, lock, oven). It does not store the bake time, the units or anything under Your kitchen (temperatures, quiet hours), which stay as you set them when a recipe loads. Recipes saved earlier with temperatures keep working: the temperatures in them are ignored.
 - Saving under a name that already exists asks before replacing it. Deleting asks first. Loading clears the torn-off labels, asking first if any are torn.
 - The recipe in use is outlined and named in the Your dough summary; when its settings change, the block says "Changed since saved".
 - Recipes live in this browser's `localStorage` (`doughcalc.recipes.v1`), separate from the current plan (`doughcalc.v1`).

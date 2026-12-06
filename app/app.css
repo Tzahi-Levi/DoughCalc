@@ -38,6 +38,11 @@
 
 .file-row { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
 
+/* the trays: your dough, then your kitchen */
+.trays { display: grid; gap: var(--space-md); }
+details.tray > summary span { overflow-wrap: anywhere; }
+#kitchen .block + .block { margin-top: var(--space-lg); }
+
 /* notices */
 .notices { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
 .notices:empty { display: none; }
@@ -75,8 +80,8 @@
 
 @media (min-width: 60rem) {
   .app { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; column-gap: var(--space-2xl); }
-  .intro, details.tray { grid-column: 1; }
-  details.tray { position: sticky; top: var(--space-lg); max-height: calc(100dvh - var(--space-2xl)); overflow-y: auto; }
+  .intro, .trays { grid-column: 1; }
+  .trays { position: sticky; top: var(--space-lg); max-height: calc(100dvh - var(--space-2xl)); overflow-y: auto; }
   .rail { grid-column: 2; grid-row: 1 / span 3; }
 }
 
