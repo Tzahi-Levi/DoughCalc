@@ -82,6 +82,7 @@
     s.pfFlour = 'flour1';
     s.units = 'metric';
     s.notify = false;
+    s.widget = false;
     s.quietOn = true;
     s.quietFrom = '23:00';
     s.quietTo = '07:00';

@@ -40,7 +40,7 @@
 
   /* ---------- saved recipes ---------- */
   var RKEY = 'doughcalc.recipes.v1';
-  var PERSONAL = ['bakeAt', 'units', 'roomC', 'fridgeC', 'quietOn', 'quietFrom', 'quietTo', 'notify'];
+  var PERSONAL = ['bakeAt', 'units', 'roomC', 'fridgeC', 'quietOn', 'quietFrom', 'quietTo', 'notify', 'widget'];
   var NOT_IN_RECIPE = PERSONAL.concat(['recipeName']);
   function loadRecipes() {
     try { var raw = localStorage.getItem(RKEY); var list = raw ? JSON.parse(raw) : []; return Array.isArray(list) ? list : []; } catch (e) { return []; }
@@ -113,7 +113,7 @@
   kitchen.addEventListener('input', function (e) {
     var el = e.target;
     if (!el.name) return;
-    if (el.name === 'notify') { switchReminders(el); return; }
+    if (el.name === 'notify' || el.name === 'widget') { switchNotices(el); return; }
     readField(el);
     update();
   });
@@ -324,22 +324,59 @@
   function notifyOk() { return typeof window.Notification === 'function' && window.isSecureContext; }
   function notified() { try { return JSON.parse(sessionStorage.getItem(NKEY)) || {}; } catch (e) { return {}; } }
   function markNotified(m) { try { sessionStorage.setItem(NKEY, JSON.stringify(m)); } catch (e) { /* fine */ } }
-  function remindersHelp() {
-    var h = $('notify-help');
-    if (!notifyOk()) h.textContent = 'This browser or address cannot show notifications. Open the page over https, or install it as an app.';
-    else if (Notification.permission === 'denied') h.textContent = 'Notifications are blocked for this site. Allow them in the browser’s site settings, then switch this on.';
-    else if (state.notify) h.textContent = 'Works while this page is open, even in the background. A step is announced when its time arrives, never in quiet hours.';
-    else h.textContent = 'Asks the browser for permission when you switch it on.';
+  /* the service worker (https or localhost only) lets phones show notifications and keeps the app working offline */
+  var swReg = null;
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').then(function (reg) { swReg = reg; syncNextStep(); }).catch(function () { /* the page still works without it */ });
   }
-  function switchReminders(el) {
-    if (!el.checked) { state.notify = false; update(); return; }
-    if (!notifyOk() || Notification.permission === 'denied') { el.checked = false; state.notify = false; remindersHelp(); update(); return; }
-    var done_ = function (p) { state.notify = p === 'granted'; el.checked = state.notify; update(); };
+  var ICON = 'icons/icon-192.png';
+  function show(title, opts) {
+    opts.icon = ICON;
+    if (swReg) { try { swReg.showNotification(title, opts); return; } catch (e) { /* fall through */ } }
+    try {
+      var n = new Notification(title, opts);
+      n.onclick = function () { window.focus(); n.close(); };
+    } catch (e) { /* this browser cannot show it */ }
+  }
+  function remindersHelp() {
+    var h = $('notify-help'), w = $('widget-help');
+    if (!notifyOk()) { h.textContent = w.textContent = 'This browser or address cannot show notifications. Open the page over https, or install it as an app.'; return; }
+    if (Notification.permission === 'denied') { h.textContent = w.textContent = 'Notifications are blocked for this site. Allow them in the browser’s site settings, then switch this on.'; return; }
+    h.textContent = state.notify ? 'A step is announced when its time arrives, never in quiet hours. Works while the app is open or in the background.' : 'Asks the browser for permission when you switch it on.';
+    w.textContent = state.widget
+      ? (swReg ? 'The next step stays in your notifications and updates as you tear labels off.' : 'Needs the page over https or localhost; install it to the home screen for the best result.')
+      : 'Keeps the next step in your notifications, like a small widget. Add the page to your home screen to use it as an app.';
+  }
+  function switchNotices(el) {
+    var key = el.name;
+    if (!el.checked) { state[key] = false; update(); return; }
+    if (!notifyOk() || Notification.permission === 'denied') { el.checked = false; state[key] = false; remindersHelp(); update(); return; }
+    var done_ = function (p) { state[key] = p === 'granted'; el.checked = state[key]; update(); };
     try {
       var res = Notification.requestPermission(done_);
       if (res && res.then) res.then(done_);
     } catch (e) { done_('denied'); }
   }
+  /* the next step, kept as one quiet notification; it names times, never "in 20 min", so it stays true when the app is closed */
+  var lastNext = '';
+  function syncNextStep() {
+    if (!swReg || !notifyOk()) return;
+    var on = state.widget && plan && Notification.permission === 'granted';
+    var s = on && plan.steps.find(function (x) { return done.indexOf(x.id) < 0; });
+    var title = '', body = '';
+    if (s) {
+      var live = s.start <= Date.now();
+      title = (live ? 'Now: ' : 'Next: ') + s.title;
+      body = (live ? 'Until ' + hhmm(s.end) : day(s.start) + ' at ' + hhmm(s.start)) + (s.note ? '. ' + s.note : '');
+    }
+    var text = title + '|' + body;
+    if (text === lastNext) return;
+    lastNext = text;
+    if (!title) { swReg.getNotifications({ tag: 'next-step' }).then(function (l) { l.forEach(function (n) { n.close(); }); }); return; }
+    show(title, { body: body, tag: 'next-step', silent: true, requireInteraction: true, badge: ICON });
+  }
+  setInterval(syncNextStep, 30000);
+
   function remind() {
     if (!state.notify || !plan || !notifyOk() || Notification.permission !== 'granted') return;
     var now = Date.now(), seen = notified(), changed = false;
@@ -351,10 +388,7 @@
       if (done.indexOf(s.id) >= 0 || seen[key] || s.start > now || now - s.start > LATE_MS) return;
       seen[key] = 1; changed = true;
       if (state.quietOn && D.inQuiet(s.start, from, to)) return;
-      try {
-        var n = new Notification(s.title, { body: (s.note ? s.note + '. ' : '') + 'Until ' + hhmm(s.end) + '.', tag: key });
-        n.onclick = function () { window.focus(); n.close(); };
-      } catch (e) { /* some phones only allow notifications from a service worker */ }
+      show(s.title, { body: (s.note ? s.note + '. ' : '') + 'Until ' + hhmm(s.end) + '.', tag: key });
     });
     if (changed) markNotified(seen);
   }
@@ -395,7 +429,8 @@
     document.title = r.presetName + ', dough calculator';
     renderRecipes();
     remindersHelp();
-    $('kitchen-summary').textContent = fmtTemp(state.roomC) + ' room, ' + fmtTemp(state.fridgeC) + ' fridge' + (state.quietOn ? ', quiet ' + state.quietFrom + ' to ' + state.quietTo : '') + (state.notify ? ', reminders on' : '');
+    syncNextStep();
+    $('kitchen-summary').textContent = fmtTemp(state.roomC) + ' room, ' + fmtTemp(state.fridgeC) + ' fridge' + (state.quietOn ? ', quiet ' + state.quietFrom + ' to ' + state.quietTo : '') + (state.notify ? ', reminders on' : '') + (state.widget ? ', next step shown' : '');
     $('summary').textContent = (state.recipeName ? state.recipeName + ', ' : '') + r.pieces + ' × ' + fmtMass(r.weight) + ', ' + round(r.hydration, 1) + ' %';
     var total = r.steps.length;
     var cells = '';
