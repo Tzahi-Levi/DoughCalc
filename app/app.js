@@ -40,7 +40,7 @@
 
   /* ---------- saved recipes ---------- */
   var RKEY = 'doughcalc.recipes.v1';
-  var PERSONAL = ['bakeAt', 'units', 'roomC', 'fridgeC', 'quietOn', 'quietFrom', 'quietTo'];
+  var PERSONAL = ['bakeAt', 'units', 'roomC', 'fridgeC', 'quietOn', 'quietFrom', 'quietTo', 'notify'];
   var NOT_IN_RECIPE = PERSONAL.concat(['recipeName']);
   function loadRecipes() {
     try { var raw = localStorage.getItem(RKEY); var list = raw ? JSON.parse(raw) : []; return Array.isArray(list) ? list : []; } catch (e) { return []; }
@@ -113,6 +113,7 @@
   kitchen.addEventListener('input', function (e) {
     var el = e.target;
     if (!el.name) return;
+    if (el.name === 'notify') { switchReminders(el); return; }
     readField(el);
     update();
   });
@@ -316,8 +317,53 @@
   /* ---------- render ---------- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  /* ---------- reminders: a notification when a step's time arrives (page open) ---------- */
+  var plan = null;
+  var NKEY = 'doughcalc.notified.v1';
+  var LATE_MS = 10 * 60000;
+  function notifyOk() { return typeof window.Notification === 'function' && window.isSecureContext; }
+  function notified() { try { return JSON.parse(sessionStorage.getItem(NKEY)) || {}; } catch (e) { return {}; } }
+  function markNotified(m) { try { sessionStorage.setItem(NKEY, JSON.stringify(m)); } catch (e) { /* fine */ } }
+  function remindersHelp() {
+    var h = $('notify-help');
+    if (!notifyOk()) h.textContent = 'This browser or address cannot show notifications. Open the page over https, or install it as an app.';
+    else if (Notification.permission === 'denied') h.textContent = 'Notifications are blocked for this site. Allow them in the browser’s site settings, then switch this on.';
+    else if (state.notify) h.textContent = 'Works while this page is open, even in the background. A step is announced when its time arrives, never in quiet hours.';
+    else h.textContent = 'Asks the browser for permission when you switch it on.';
+  }
+  function switchReminders(el) {
+    if (!el.checked) { state.notify = false; update(); return; }
+    if (!notifyOk() || Notification.permission === 'denied') { el.checked = false; state.notify = false; remindersHelp(); update(); return; }
+    var done_ = function (p) { state.notify = p === 'granted'; el.checked = state.notify; update(); };
+    try {
+      var res = Notification.requestPermission(done_);
+      if (res && res.then) res.then(done_);
+    } catch (e) { done_('denied'); }
+  }
+  function remind() {
+    if (!state.notify || !plan || !notifyOk() || Notification.permission !== 'granted') return;
+    var now = Date.now(), seen = notified(), changed = false;
+    var from = D.minutesOf(state.quietFrom), to = D.minutesOf(state.quietTo);
+    plan.steps.forEach(function (s, i) {
+      var key = s.id + '@' + s.start;
+      var prev = plan.steps[i - 1];
+      if (prev && prev.hours === 0 && prev.start === s.start) return; /* weigh out and mix start together: one notice */
+      if (done.indexOf(s.id) >= 0 || seen[key] || s.start > now || now - s.start > LATE_MS) return;
+      seen[key] = 1; changed = true;
+      if (state.quietOn && D.inQuiet(s.start, from, to)) return;
+      try {
+        var n = new Notification(s.title, { body: (s.note ? s.note + '. ' : '') + 'Until ' + hhmm(s.end) + '.', tag: key });
+        n.onclick = function () { window.focus(); n.close(); };
+      } catch (e) { /* some phones only allow notifications from a service worker */ }
+    });
+    if (changed) markNotified(seen);
+  }
+  setInterval(remind, 15000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) remind(); });
+
   function update() {
     var r = D.calculate(state);
+    plan = r;
     var ids = r.steps.map(function (s) { return s.id; });
     done = done.filter(function (id) { return ids.indexOf(id) >= 0; });
 
@@ -348,7 +394,8 @@
     $('title').textContent = r.presetName + ' on ' + dayLong(r.bakeAt) + ' at ' + hhmm(r.bakeAt);
     document.title = r.presetName + ', dough calculator';
     renderRecipes();
-    $('kitchen-summary').textContent = fmtTemp(state.roomC) + ' room, ' + fmtTemp(state.fridgeC) + ' fridge' + (state.quietOn ? ', quiet ' + state.quietFrom + ' to ' + state.quietTo : '');
+    remindersHelp();
+    $('kitchen-summary').textContent = fmtTemp(state.roomC) + ' room, ' + fmtTemp(state.fridgeC) + ' fridge' + (state.quietOn ? ', quiet ' + state.quietFrom + ' to ' + state.quietTo : '') + (state.notify ? ', reminders on' : '');
     $('summary').textContent = (state.recipeName ? state.recipeName + ', ' : '') + r.pieces + ' × ' + fmtMass(r.weight) + ', ' + round(r.hydration, 1) + ' %';
     var total = r.steps.length;
     var cells = '';
@@ -426,4 +473,5 @@
   $('recipe-name').value = state.recipeName || '';
   if (firstVisit) $('tray').open = true;
   update();
+  remind();
 })();
